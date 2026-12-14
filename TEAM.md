@@ -1,4 +1,4 @@
-﻿# Team · Day 27
+# Team · Day 27
 
 ## Thông tin nhóm
 
@@ -20,14 +20,12 @@
 
 ## Phân công sequence
 
-| Sequence | Thành viên | Bí danh |
-| --- | --- | --- |
-| sequence_01 | Nguyễn Tấn Dũng | P2 |
-| sequence_02 | Ngô Thị Minh Quang | P1 |
-| sequence_03 | Hoàng Thu Hương | P4 |
-| sequence_04 | Nguyễn Trọng Hùng | P5 |
-| sequence_05 (Holdout) | Nguyễn Tấn Dũng | P2 |
-| Nhật ký audit toàn nhóm | Bùi Kim Trại | P3 |
+- sequence_01: Nguyễn Tấn Dũng (P2).
+- sequence_02: Ngô Thị Minh Quang (P1).
+- sequence_03: Hoàng Thu Hương (P4).
+- sequence_04: Nguyễn Trọng Hùng (P5).
+- sequence_05 (Holdout): Nguyễn Tấn Dũng (P2).
+- Nhật ký audit toàn nhóm: Bùi Kim Trại (P3).
 
 Mỗi sequence chỉ nằm trên một máy CVAT.
 Trưởng nhật ký là người duy nhất ghi audit_log.csv.
