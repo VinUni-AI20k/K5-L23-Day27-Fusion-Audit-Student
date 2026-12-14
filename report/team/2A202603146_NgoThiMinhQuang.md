@@ -32,6 +32,7 @@ Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạ
 - ket-qua/flags_01.csv đến flags_04.csv: kết quả máy; checked/correct chưa điền.
 - ket-qua/check_report.md: tám cờ và số đo tách hai dấu hiệu cảm biến.
 - ket-qua/handoff_quang_seq02.md: phân lượt được cấp, số đo seq02 và điểm đề xuất để báo trước khi mở.
+- ket-qua/seq02_sample_metrics.csv: residual máy theo frame cho track4/8 trên cam03, mọi dòng visual_checked=no. Frame10 track8=18.72 px nhưng chênh trung vị cả nhóm chạy–chậm=-0.02 px; không có frame cam03 nào vượt ngưỡng chênh 6 px. Đây là lý do vẫn cần kiểm mẫu dù luật không báo cờ.
 - Chưa ghi audit_log.csv; P3 Trại là người giữ sổ. Chưa có đóng góp xác minh vào qc6.csv hoặc decision.md; Hương tổng hợp sau khi nhận bằng chứng.
 - AI hỗ trợ phân tích CSV, chạy script và soạn báo cáo trên số liệu/mã nguồn. Quang cần đối chiếu các con số và bổ sung quan sát CVAT thực tế trước khi nộp cuối.
 
