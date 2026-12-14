@@ -4,7 +4,7 @@
 
 Quang được cấp 2–3 lượt: kiểm mẫu một xe đỗ và một xe chạy, ưu tiên track8 có median_residual_px=4.6 px. Phải báo trước khi mở frame/camera mới. Sau khi mở gửi đủ sáu mục: seq | frame | track_id | cam | lý do mở | kết quả + số px lệch (đúng/sai). Luôn ghi track_id kể cả kiểm camera.
 
-Trạng thái cập nhật: đã nâng cấp CVAT lên 2.84.0 sau sao lưu, tạo task #60 và kiểm đủ dữ liệu/annotation. Đã đối chiếu ảnh frame10/cam03 và thuộc tính track_id=4/8 trên cùng frame. Track4 gần khớp; track8 có lệch đường biên và bị cắt ở mép dưới, giữ nghi vấn. Phản hồi sáu mục và giới hạn ở review_quang_seq02.csv/md. P3 giữ audit_log.csv và đối chiếu ngân sách thực tế; tệp này không thay nhật ký mở ảnh.
+Trạng thái chốt P1: đã hoàn thành thiết lập task #60, hai mẫu frame10/cam03 và báo cáo cá nhân. Track4 gần khớp; track8 có lệch đường biên và bị cắt ở mép dưới, giữ nghi vấn. P4 đã chốt Hold cam03/seq02 trong QC6/decision tại main d133ef7, yêu cầu kiểm thêm track8/frame9–11 và phép ghép detection; cam01/cam05 vẫn Hold do chưa kiểm. Phản hồi sáu mục ở review_quang_seq02.csv/md. P3 giữ audit_log.csv và đối chiếu ngân sách thực tế; tệp này không thay nhật ký mở ảnh.
 
 ## Số đo để chọn điểm kiểm
 
@@ -47,7 +47,7 @@ Trên cam03 không có frame nào chênh trung vị cả nhóm >6 px, do đó kh
 2. Đã đối chiếu hai mẫu tại frame10/cam03. DETAILS xác nhận track_id=4/8; nhận xét và số đo có nguồn được ghi trong review_quang_seq02.md.
 3. P3 nhận hai dòng ở review_quang_seq02.csv để nghiệm thu và ghi sổ. Chưa có bằng chứng tin báo/nhật ký đã được gửi hoặc tiếp nhận. Màn hình kiểm tra còn hiển thị ba camera tại frame3 và frame10; P3 cần rà các bộ đã mở, không mặc nhiên ghi chỉ hai lượt.
 4. Seq02 không có cờ, do đó không sửa flags_02.csv để gán checked/correct cho một cờ không tồn tại và không tính hai mẫu này vào precision.
-5. Hương nhận đề xuất Hold cam03/seq02 với điều kiện kiểm thêm track8/frame10, phép ghép detection và frame kề sau khi P3 phân lượt. Chưa xác định nguyên nhân calibration/sync; không kết luận Release các vùng chưa được kiểm.
+5. P4 đã chốt Hold cam03/seq02 trong QC6/decision, điều kiện kiểm thêm track8/frame9–11 và phép ghép detection sau khi P3 phân lượt. Chưa xác định nguyên nhân calibration/sync; không kết luận Release các vùng chưa được kiểm.
 
 Nhận xét và số liệu cần được kiểm lại khi nghiệm thu. Không tự ghi nhật ký thay P3 hoặc xác nhận nguyên nhân/Release/Rework khi chưa đủ chứng cứ.
 
@@ -55,8 +55,10 @@ Nhận xét và số liệu cần được kiểm lại khi nghiệm thu. Không
 
 - Dũng: đã hoàn thiện T1 tại 0a5811f và merge PR #1 vào main 554bdc9. Checkpoint thresholds đầy đủ đã PASS sau đồng bộ. Không còn chờ bổ sung T1 hoặc merge bản ngưỡng; bước khóa tag vẫn thuộc quy trình nhóm sau xác minh.
 - Trại: nhận phản hồi hai mẫu, nghiệm thu nhật ký và đối chiếu các camera/frame đã mở với ngân sách.
-- Hương: nhận review_quang_seq02.md; track8/cam03/frame10 còn nghi vấn, đề xuất Hold và điều kiện kiểm thêm. Chữ ký cảm biến/nguyên nhân gốc chưa được xác nhận.
-- Quang: đã có hồ sơ hai mẫu và báo cáo cá nhân cập nhật trên nhánh quang; còn chuyển phản hồi cho Trại/Hương và kiểm lại nhận xét trước nghiệm thu cuối.
+- Hương: đã dùng kết quả seq02 trong QC6/decision, giữ Hold và điều kiện kiểm thêm track8; chữ ký cảm biến/nguyên nhân gốc chưa được xác nhận.
+- Quang: đã chốt hồ sơ hai mẫu và báo cáo cá nhân, đối chiếu quyết định P4; bàn giao P3 ghi sổ và P2 nghiệm thu theo phân công.
+
+Nhóm đã thống nhất đúng 8/8 cờ ở seq01/03/04 theo kết quả P4. Đây là kết quả xác nhận cờ, không phải kết luận seq02 sạch. P2 cập nhật flags_03.csv và check_report.md; P1 không thay các tệp này, không tạo tag lock-d27 và không chạy sequence 05.
 
 ## Tình trạng bàn giao sau cập nhật của Dũng
 
@@ -66,7 +68,7 @@ Nhận xét và số liệu cần được kiểm lại khi nghiệm thu. Không
 | Đồng bộ thresholds.yaml và flags_01–04.csv | Hoàn thành; main 554bdc9 chứa các tệp |
 | Checkpoint thresholds sau T1 | PASS |
 | Chuẩn bị CVAT Day27 seq02 | Hoàn thành; task #60, CVAT 2.84.0, đủ 20 frame/3 camera/10 track |
-| Báo cáo cá nhân và 3 câu Exit ticket | Đã cập nhật hai mẫu, nhận xét và giới hạn bằng chứng |
-| T3: mẫu xe đỗ track4 và xe chạy track8, cam03 frame10 seq02 | Đã có phản hồi ảnh và số đo có nguồn; chờ P3 nghiệm thu |
-| T5: bằng chứng seq02 cho Hương | Có review_quang_seq02.md và đề xuất Hold có điều kiện cho track8 |
+| Báo cáo cá nhân và 3 câu Exit ticket | Đã chốt, thống nhất QC P4 và giới hạn bằng chứng |
+| T3: mẫu xe đỗ track4 và xe chạy track8, cam03 frame10 seq02 | Phần P1 đã chốt; P3 tiếp nhận hai dòng sáu mục và đối chiếu ngân sách |
+| T5: bằng chứng seq02 cho Hương | P4 đã dùng trong QC6/decision; Hold có điều kiện track8/frame9–11 |
 | Nhật ký mở ảnh | Chưa có audit_log.csv; P3 giữ sổ, không tạo log từ số đo máy |
