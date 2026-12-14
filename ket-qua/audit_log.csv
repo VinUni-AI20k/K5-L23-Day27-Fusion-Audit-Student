@@ -8,3 +8,6 @@ sequence_03,6,2,cam05,P4,"yaw_flip track 2 frame 6-9","Heading cuboid track 2 bi
 sequence_03,11,4;6,cam01,P4,"implied_speed 84 m/s: kiem ID swap track 4 va track 6","Tai frame 11 cam01: ID 4 va 6 doi cho cho nhau"
 sequence_03,12,4;6,cam01,P4,"implied_speed 84 m/s: kiem ID swap track 4 va track 6","Tai frame 12 cam01: ID 4 va 6 doi cho so voi frame 11; xac nhan implied_speed dung (ID swap)"
 sequence_03,11,4;6,cam05,P4,"implied_speed 84 m/s: kiem ID swap track 4 va track 6 tren cam05","Tai frame 11 cam05: ID 4 va 6 doi cho; xac nhan implied_speed dung (ID swap)"
+sequence_05,12,3;8,cam01,P2,"xac nhan co calib_step 0.75 deg cam01 frame 12-19","Cuboid om sat point cloud nhung hinh chieu cua ca Track 3 va Track 8 deu lech khoi vat the theo cung mot huong tren cam01 tai frame 12 -> xac nhan co calib_step dung (SNS)"
+sequence_05,14,3;8,cam01,P2,"xac nhan co implied_speed 95 m/s (track 3) va 91 m/s (track 8) frame 14-15","Tren cam01 ket hop goc nhin 3D tai frame 14, ghi nhan vi tri va ID cua Track 3 va Track 8 de doi chieu frame 15"
+sequence_05,15,3;8,cam01,P2,"xac nhan co implied_speed 95 m/s (track 3) va 91 m/s (track 8) frame 14-15","Tren cam01 ket hop goc nhin 3D tai frame 15, Track 3 va Track 8 bi hoan doi ID so voi frame 14 -> xac nhan ca hai co implied_speed dung (LBL - ID Switch)"
