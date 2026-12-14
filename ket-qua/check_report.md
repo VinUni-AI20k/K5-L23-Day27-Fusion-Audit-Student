@@ -1,52 +1,89 @@
-# Kết quả chạy sáu luật · sequence 01–04 · nhánh A
+﻿# Kết quả kiểm định sáu luật · Sequence 01–04 · Nhánh A
 
-Dùng `ket-qua/thresholds.yaml`; không dùng sequence 05. Cập nhật bốn cờ checked=yes/correct=yes của seq01 và seq04 theo main tại 14c837a/9a8882e; seq03 còn chưa xác minh trong các file flags. Bảng dưới đếm cờ, không đếm số ảnh đã mở. Nhật ký/ngân sách do Trại quản lý; hiện chưa có audit_log.csv để đối chiếu độc lập số lượt.
+## 1. Phạm vi kiểm định
 
-| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) |
-| --- | --- | ---: | ---: | --- | --- | --- |
-| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
-| moving_only | 03 | 1 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
-| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
-| size_drift (gồm yaw_flip) | 01, 03 | 2 | 1 | 1 | 0 | 1/1 theo flags; yaw_flip seq03 chưa xem |
-| implied_speed | 03 | 2 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
-| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
+Sử dụng bộ ngưỡng tại ket-qua/thresholds.yaml do P1 đề xuất và P2 nghiệm thu trên dữ liệu của 41 track thuộc Sequence 01–04.
 
-Đầu ra: flags_01=2, flags_02=0, flags_03=4, flags_04=2 (8 cờ). Sáu luật đều chạy trên cả bốn sequence; bảng chỉ liệt kê sequence có cờ. Không có cờ không đồng nghĩa không có lỗi.
+Không sử dụng Sequence 05 trong quá trình lựa chọn ngưỡng và xác minh T3. Không thay đổi mã luật, không chỉnh sửa cuboid.
 
-## Điểm bàn giao xác minh
+## 2. Kết quả xác minh
 
-| Sequence | Camera / track | Frame | Luật / số đo từ script |
-| --- | --- | --- | --- |
-| 01 | cam03 | 8–19 | calib_step: 1.10° |
-| 01 | track3 | 10–19 | size_drift: 25% so ba frame đầu |
-| 03 | cam05 | 0–9 | moving_only: chênh chạy–đỗ 9.7 px |
-| 03 | track2 | 6–9 | yaw_flip: nhảy hướng vượt 90° |
-| 03 | track4 và track6 | 11–12 | implied_speed: mỗi track ~84 m/s |
-| 04 | track5 | 0–19 | size_plausible: l=9.50, w=1.77, h=1.50 m |
-| 04 | track90 | 4–11 | no_support: <10 điểm trong box |
+| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 |
+| size_drift (gồm yaw_flip) | 01, 03 | 2 | 2 | 2 | 0 | 2/2 |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 |
+| **Tổng** | **01–04** | **8** | **8** | **8** | **0** | **8/8** |
 
-Trại phân lượt mở, mỗi luật xem ít nhất ba cờ hoặc tất cả nếu ít hơn. Với luật kích thước/hỗ trợ/tốc độ, nhóm chọn camera và frame phù hợp từ dữ liệu trước khi mở; không coi tên cờ là nguyên nhân gốc đã xác nhận. Quang phụ trách đối chiếu seq02 theo điểm mở được phân công.
+Toàn bộ tám cờ đã được xác minh và cập nhật checked=yes, correct=yes trong các file flags tương ứng.
 
-Sequence 02 không có cờ: size_cv=0, yaw jump=0, tốc độ trung vị tối đa 13.06 m/s, residual trung vị track 1.4–4.6 px. Ngưỡng vẫn bắt các đuôi quan sát được ở sequence khác; chưa có cơ sở nới/siết chỉ để tạo cờ seq02. Đã có phản hồi ảnh của hai mẫu frame10/cam03: track4 gần khớp, track8 có hộp bị cắt ở mép dưới và lệch đường biên, cần kiểm thêm; xem review_quang_seq02.md/csv. Residual riêng từ script là 1.55/18.72 px, chênh trung vị cả nhóm tại frame đó -0.02 px. Không tạo cờ giả hoặc cộng hai mẫu không cờ vào precision. Chưa kết luận Release; bàn giao Hương đề xuất Hold cam03/seq02 với điều kiện kiểm lại track8/frame10 và phép ghép detection sau phân lượt của P3.
+Precision trên tập cờ đã xác minh là 8/8. Chưa tính Recall vì không có bộ nhãn chuẩn xác định tổng số lỗi thực tế.
 
-## Tách calibration và đồng bộ bằng số đo
+## 3. Bằng chứng xác minh
 
-Tính từ residual gốc với ngưỡng đã chốt. Mỗi frame lấy trung vị nhóm chạy/chậm theo camera, rồi lấy trung vị qua khoảng frame; chênh được tính từng frame trước khi lấy trung vị, nên không nhất thiết bằng hiệu hai cột nhóm.
+| Sequence | Camera / Track | Frame nghi vấn | Luật | Bằng chứng | Kết quả |
+| --- | --- | --- | --- | --- | --- |
+| 01 | cam03, track 4 và 10 | 8–19 | calib_step | Tại frame 8, xe đỗ và xe chạy đều lệch hình chiếu; script đo 1.10° | Đúng |
+| 01 | track 3 | 10–19 | size_drift | Tại frame 10, chiều dài cuboid bị phóng đại so với point cloud; script báo tăng 25% | Đúng |
+| 03 | cam05 | 0–9 | moving_only | Xe chạy lệch nhiều hơn xe đỗ; chênh trung vị 9.67 px | Đúng |
+| 03 | cam05, track 2 | 6–9 | yaw_flip | Hướng cuboid bị đảo đầu và đuôi | Đúng |
+| 03 | cam01/cam05, track 4 | 11–12 | implied_speed | ID bị hoán đổi, tốc độ suy ra khoảng 84 m/s | Đúng |
+| 03 | cam01/cam05, track 6 | 11–12 | implied_speed | ID bị hoán đổi, tốc độ suy ra khoảng 84 m/s | Đúng |
+| 04 | cam05, track 5 | 0–19 | size_plausible | Tại frame 6, cuboid dài 9.50 m trong khi vật thể dài khoảng 4.5 m | Đúng |
+| 04 | cam05, track 90 | 4–11 | no_support | Tại frame 6, không có điểm LiDAR trong hộp và không thấy xe trên ảnh | Đúng |
 
-| Sequence / camera / frame | Nhóm chậm (px) | Nhóm chạy (px) | Chênh chạy–chậm (px) |
+Các khoảng frame trong bảng là phạm vi cờ do script phát hiện. Nhóm xác minh bằng các frame đại diện, không khẳng định đã mở toàn bộ ảnh trong các khoảng này.
+
+## 4. Kiểm mẫu Sequence 02
+
+Sequence 02 không có cờ tự động.
+
+P1 kiểm mẫu tại frame 10, cam03:
+
+- Track 4: residual 1.55 px, hình chiếu cơ bản khớp.
+- Track 8: residual 18.72 px, hộp bị cắt ở mép dưới và lệch đường biên.
+
+Chưa đủ bằng chứng để xác nhận lỗi bị bỏ sót. Đề xuất Hold đối với cam03/Sequence 02 và kiểm tra thêm phép ghép detection khi được phân bổ lượt.
+
+Hai mẫu không có cờ không được cộng vào Precision của bộ luật.
+
+## 5. Phân biệt Calibration và Synchronization
+
+| Sequence / Camera / Frame | Nhóm chậm (px) | Nhóm chạy (px) | Chênh chạy–chậm (px) |
 | --- | ---: | ---: | ---: |
 | 01 / cam03 / 8–19 | 18.78 | 20.41 | 2.06 |
 | 03 / cam05 / 0–9 | 2.06 | 12.62 | 9.67 |
 
-Seq01 cam03: cả hai nhóm đều lệch, phù hợp dấu hiệu calibration. Seq03 cam05: nhóm chậm gần nền trong khi xe chạy lệch lớn, phù hợp dấu hiệu đồng bộ. Đây là giả thuyết từ script, cần xác minh bằng ba nhân chứng trên CVAT trước khi gán nguyên nhân/quyết định QC.
+Sequence 01: Hai nhóm xe đều lệch đáng kể trên cam03. Quan sát thực tế tại frame 8 phù hợp dấu hiệu sai calibration.
 
-## Tái lập và tình trạng kiểm tra
+Sequence 03: Nhóm xe chậm có residual nhỏ, nhóm xe chạy có residual lớn hơn đáng kể. Tại frame 5, Track 6 lệch 2.39 px và Track 9 lệch 8.76 px. Kết hợp số liệu toàn khoảng 0–9, nhóm xác nhận cờ moving_only phù hợp lỗi đồng bộ thời gian.
 
-```powershell
-foreach ($s in "01","02","03","04") {
-  python scripts/fusion_checks_l2.py --seq "data/sequence_$s" --thresholds ket-qua/thresholds.yaml --out "ket-qua/flags_$s.csv"
-}
-python -m labkit --checkpoint thresholds
-```
+Chênh lệch trong bảng được tính theo từng frame trước khi lấy trung vị, không nhất thiết bằng hiệu hai cột trung vị.
 
-Lần chạy này dùng Python portable 3.12.8 trong local/ (bị Git bỏ qua), numpy 2.5.5 và PyYAML 6.0.4. Cả bốn lệnh bộ kiểm tra thành công. Sau cập nhật main `554bdc9` (Dũng đã hoàn thiện T1 và merge PR #1), checkpoint thresholds đầy đủ PASS; checkpoint flags báo thiếu `audit_log.csv`. Test labkit bổ sung từng thất bại ở dòng 82 vì fixture phụ thuộc tên thành viên mẫu đã được nhóm thay; xem threshold_analysis.md. Bốn cờ seq01/04 đã có xác nhận trên main, hai mẫu không cờ seq02 có phản hồi riêng; seq03 và sổ audit còn cần người phụ trách nghiệm thu. Việc kiểm cấu trúc không chứng minh cờ đúng/sai. Không tạo tag lock-d27.
+## 6. Nhật ký và ngân sách kiểm tra
+
+Nhật ký audit_log.csv do P3 quản lý, đã merge vào main.
+
+- Tổng số dòng nhật ký: 9.
+- Số lượt camera được ghi nhận: 8.
+- Số lượt quan sát góc nhìn 3D Front: 1.
+- Track 6 của Sequence 03 xuất hiện trong 4 lượt camera, bao gồm lượt đối chứng moving_only và các lượt xác minh implied_speed.
+
+Cần ghi nhận trung thực việc Track 6 xuất hiện vượt giới hạn ba lượt nếu tính tất cả các ảnh có track tham gia kiểm tra. Không thay đổi Track ID hoặc xóa bằng chứng nhằm vượt checkpoint.
+
+Không mở thêm ảnh cho Track 4 và Track 6 của Sequence 03.
+
+## 7. Tình trạng kiểm tra và giới hạn
+
+- Checkpoint team: PASS.
+- Checkpoint thresholds: PASS.
+- Checkpoint flags: PASS.
+- Precision: 8/8.
+- Chưa xác định Recall.
+- Unit test từng gặp lỗi fixture phụ thuộc tên thành viên mẫu; chưa sửa mã kiểm thử.
+- Labkit kiểm tra cấu trúc hồ sơ, không thay thế đánh giá nội dung và việc tuân thủ ngân sách.
+- Sequence 05 chưa được sử dụng.
+- Bộ ngưỡng được giữ nguyên để chuẩn bị khóa lock-d27 và kiểm định Holdout.
