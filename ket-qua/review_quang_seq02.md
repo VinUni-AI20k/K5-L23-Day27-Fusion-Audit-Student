@@ -7,7 +7,7 @@ Nguồn: ảnh CVAT task #60/job #60 tại frame10/cam03; đối chiếu DETAILS
 | Mẫu | Nhận xét từ ảnh | Số đo bổ sung từ script | Kết luận giới hạn ở mẫu |
 | --- | --- | --- | --- |
 | Track4, xe chậm/đỗ, cam03 frame10 | Hình chiếu và vật thể mô phỏng gần khớp; không thấy lệch lớn rõ ràng | Residual tâm 1.55 px; 388 điểm LiDAR trong box sau lọc mặt đường | Chưa thấy bất thường rõ; không suy thành Release cả camera/sequence |
-| Track8, xe chạy, cam03 frame10 | Hộp lớn ở tiền cảnh bị cắt bởi mép dưới ảnh, có lệch giữa các đường biên; không thấy trọn hộp trên ảnh | Residual tâm 18.72 px; 365 điểm LiDAR trong box sau lọc mặt đường | Giữ nghi vấn, đề xuất Hold cam03/track8/frame10 để kiểm thêm; chưa gán nguyên nhân |
+| Track8, xe chạy, cam03 frame10 | Hộp lớn ở tiền cảnh bị cắt bởi mép dưới ảnh, có lệch giữa các đường biên; không thấy trọn hộp trên ảnh | Residual tâm 18.72 px; 365 điểm LiDAR trong box sau lọc mặt đường | Chốt bàn giao Hold cam03/seq02 theo QC của P4; phạm vi kiểm thêm là track8/frame10, chưa gán nguyên nhân |
 
 Số 1.55/18.72 px không phải phép đo bằng mắt trên screenshot đã co giãn. Ảnh gốc theo calibration là 1920×1020. Box chiếu của track8 có y_max=1416.06 px, ngoài chiều cao ảnh; không thể kiểm đầy đủ toàn hộp chỉ từ phần hiển thị. Số điểm hỗ trợ cũng do script tính, không phải đếm bằng mắt.
 
@@ -29,9 +29,16 @@ Về ngân sách: hai track được rà trong cùng bộ (seq02, frame10, cam03
 
 ## Bàn giao Hương và phần còn lại
 
-- Đề xuất giữ **Hold cam03/sequence_02**, phạm vi cần làm rõ là track8/frame10. Chữ ký đồng bộ và nguyên nhân gốc chưa xác nhận.
-- Điều kiện kiểm lại: sau khi P3 phân lượt, đối chiếu track8 với xe chậm trên cùng camera tại frame kề phù hợp, kiểm ghép detection và khả năng nhìn trọn hộp; cần chuỗi thời gian trước khi gán calibration/sync. Chưa tự mở thêm ảnh.
+- Chốt **Hold cam03/sequence_02**, phạm vi cần làm rõ là track8/frame10, thống nhất với qc6.csv và decision.md của P4 đã merge vào main tại d133ef7. Chữ ký đồng bộ và nguyên nhân gốc chưa xác nhận.
+- Điều kiện kiểm lại theo decision.md: sau khi P3 phân lượt, kiểm frame 9–11 và phép ghép detection; so track8 với xe chậm trên cùng camera, lưu ý khả năng nhìn trọn hộp. Chưa tự mở thêm ảnh.
 - Các camera/track chưa được rà không được coi là sạch từ việc seq02 có 0 cờ.
-- Phần kiểm hai mẫu và soạn phản hồi T3 của P1 đã có hồ sơ. P3 cần nghiệm thu nhật ký/ngân sách; Hương quyết định QC dựa trên chứng cứ được xác nhận. Không thay audit_log.csv hoặc qc6.csv thay người phụ trách.
+- Phần kiểm hai mẫu và phản hồi T3 của P1 đã chốt. P4 đã đưa kết quả vào QC6 và decision.md; P3 tiếp nhận hai dòng sáu mục để hoàn thiện nhật ký/ngân sách. Không thay audit_log.csv hoặc qc6.csv thay người phụ trách.
 
-Nhận xét và số liệu cần được kiểm lại trước nghiệm thu. Phản hồi này chưa phải xác nhận tiếp nhận của Trại hoặc quyết định QC cuối cùng của Hương.
+## Chốt phần việc P1 · Seq01–04
+
+Nhóm đã thống nhất xác nhận đúng 8/8 cờ theo kết quả P4. Tổng này thuộc tám cờ ở seq01/03/04; không gồm hai mẫu không cờ của seq02 và không làm thay đổi trạng thái Hold của seq02.
+
+- Seq02 vẫn có 0 cờ; kết quả hai mẫu là track4 gần khớp, track8 cần kiểm thêm, đúng/sai **cờ** là N/A.
+- Cam03 Hold với điều kiện nêu trên. Cam01 và cam05 giữ Hold/chua_kiem theo QC6; không mở rộng kết luận của mẫu cam03 sang hai camera còn lại.
+- Kết quả mẫu, số đo và báo cáo cá nhân đã hoàn thiện để P2 nghiệm thu. P3 hoàn thiện sổ thật; P2 cập nhật flags_03.csv/check_report.md và quyết định thời điểm khóa tag.
+- Không chỉnh ngưỡng, không tạo lock-d27 và không chạy sequence 05 trong phần việc P1 này.
