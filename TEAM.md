@@ -1,4 +1,4 @@
-# Team · Day 27
+﻿# Team · Day 27
 
 ## Thông tin nhóm
 
@@ -16,7 +16,7 @@
 | 2 | Ngô Thị Minh Quang | 2A202603146 | | P1 | Trưởng guideline, chốt ngưỡng thresholds.yaml |
 | 3 | Bùi Kim Trại | 2A202603176 | | P3 | Trưởng nhật ký, quản lý audit_log.csv và ngân sách 30 lượt |
 | 4 | Hoàng Thu Hương | 2A202603143 | | P4 | Trưởng QC, quản lý qc6.csv và quyết định chất lượng |
-| 5 | Nguyễn Trọng Hùng | 2A202603147 | | P5 | Điều phối, quản lý thời gian, báo cáo nhóm và 5 slide |
+| 5 | Nguyễn Trọng Hùng | 2A202603147 | ngtronghung004@gmail.com | P5 | Điều phối, quản lý thời gian, báo cáo nhóm và 5 slide |
 
 ## Phân công sequence
 
@@ -53,4 +53,5 @@ Sequence 05 chỉ được sử dụng sau khi tạo tag lock-d27.
 | Bùi Kim Trại | report/team/2A202603176_BuiKimTrai.md |
 | Hoàng Thu Hương | report/team/2A202603143_HoangThuHuong.md |
 | Nguyễn Trọng Hùng | report/team/2A202603147_NguyenTrongHung.md |
+
 
