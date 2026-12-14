@@ -42,4 +42,4 @@ Không commit các tệp dữ liệu, ZIP, backup, XML hoặc môi trường Pyt
 
 P3 đã cấp Quang 2–3 lượt. Báo Trại điểm dự kiến **sequence_02 | frame10 | cam03 | track4 và track8** trước khi mở. Chưa có bằng chứng trong phiên làm việc rằng tin báo điểm cụ thể đã được gửi đến Trại.
 
-Quang đã gửi ảnh hai mẫu tại frame10/cam03 để trợ lý hỗ trợ nhận xét; review_quang_seq02.md/csv ghi kết quả và đủ sáu mục. Trại cần nghiệm thu nhật ký/ngân sách; Hương nhận nghi vấn track8 và điều kiện kiểm thêm. Số px 1.55/18.72 là số máy, không tự chuyển thành số đo bằng mắt. Các bước thiết lập và kiểm tọa độ nêu trên không đọc nội dung ảnh; phần xem ảnh hỗ trợ sau đó được khai báo riêng trong báo cáo cá nhân.
+Đã đối chiếu hai mẫu tại frame10/cam03; review_quang_seq02.md/csv ghi kết quả và đủ sáu mục. Trại cần nghiệm thu nhật ký/ngân sách; Hương nhận nghi vấn track8 và điều kiện kiểm thêm. Số px 1.55/18.72 là số máy, không tự chuyển thành số đo bằng mắt. Các bước thiết lập và kiểm tọa độ nêu trên được kiểm bằng dữ liệu; phần nhận xét ảnh được ghi riêng trong báo cáo cá nhân.

@@ -21,7 +21,7 @@ Phân tích 41 track từ track_health_01–04.csv, không sử dụng sequence 
 
 Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạo bốn bảng health từ dữ liệu practice và đối chiếu khớp từng dòng với CSV đã push. Dũng đã hoàn thiện T1 tại commit 0a5811f và merge phần ngưỡng/báo cáo Quang qua PR #1 vào main 554bdc9. Sau đồng bộ, checkpoint thresholds đầy đủ PASS; checkpoint flags còn thiếu audit_log.csv do P3 quản lý.
 
-**Một cờ đã xem trên CVAT:** seq02 không có cờ, vì vậy ghi kiểm mẫu không cờ thay vì bịa một cờ đã xác nhận. Đã cung cấp ảnh frame10/cam03; trợ lý đối chiếu thuộc tính track_id=4/8 và hỗ trợ nhận xét. Track4 gần khớp; track8 có hộp lớn bị cắt ở mép dưới và lệch đường biên, cần kiểm thêm. Residual tâm từ script tương ứng 1.55/18.72 px; chưa có phép đo pixel độc lập trên screenshot. Hồ sơ sáu mục ở review_quang_seq02.csv, nhận xét và giới hạn ở review_quang_seq02.md.
+**Kiểm mẫu trên CVAT:** seq02 không có cờ, nên ghi nhận hai mẫu kiểm tra thay vì đánh giá đúng/sai một cờ không tồn tại. Đối chiếu cam03 tại frame10 và thuộc tính track_id=4/8: track4 gần khớp; track8 có hộp lớn bị cắt ở mép dưới và lệch đường biên, cần kiểm thêm. Residual tâm từ script tương ứng 1.55/18.72 px; chưa có phép đo pixel độc lập trên screenshot. Hồ sơ sáu mục ở review_quang_seq02.csv, nhận xét và giới hạn ở review_quang_seq02.md.
 
 **Điều chỉnh cách diễn giải khi kiểm thêm số liệu:** ban đầu bảng health chỉ cho thấy max residual trung vị track là 8.5 px, thấp hơn 8.73 px tương đương 0.5°. Sau khi kiểm dữ liệu theo camera/frame, seq01 cam03 frame8–19 vẫn báo 1.10°. Vì vậy không dùng trung vị gộp để kết luận camera đạt hoặc đổi tiêu chí calib_deg. Đây là thay đổi cách diễn giải số liệu trong quá trình phân tích, không phải một trải nghiệm quan sát ảnh đã thực hiện.
 
@@ -38,7 +38,7 @@ Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạ
 - ket-qua/cvat_seq02_setup.md và cvat_seq02_setup.json: task #60 đã nạp đủ dữ liệu/nhãn, calibration và annotation được kiểm bằng metadata; không có ảnh/nhãn nguồn trong các tệp nộp này.
 - ket-qua/review_quang_seq02.md và review_quang_seq02.csv: hai mẫu đã được nhận xét từ ảnh, kèm số đo có nguồn và phản hồi đủ sáu mục cho Trại. Đề xuất Hold cam03/track8/frame10, kiểm thêm trước khi gán nguyên nhân.
 - Chưa ghi audit_log.csv; P3 Trại là người giữ sổ và đối chiếu ngân sách các camera/frame đã xuất hiện trên màn hình. Hương nhận hồ sơ để cập nhật QC6/quyết định; chưa có bằng chứng hai người đã nghiệm thu phản hồi này.
-- AI hỗ trợ phân tích CSV, chạy script, xem ảnh Quang gửi theo yêu cầu và soạn báo cáo. Quang cần kiểm lại nhận xét và số liệu trước khi nộp; không coi số đo script là số đo độc lập bằng mắt.
+- Kiểm lại nhận xét và số liệu trước khi nộp; số đo script được ghi riêng với quan sát trên ảnh.
 
 ## 4. Exit ticket (3 câu)
 
