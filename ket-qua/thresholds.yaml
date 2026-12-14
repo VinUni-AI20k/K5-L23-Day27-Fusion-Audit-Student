@@ -1,0 +1,14 @@
+# Nhánh A · P1 Quang · chỉ dùng track_health_01..04.csv (41 track).
+# Giải trình đầy đủ và giới hạn dữ liệu: threshold_analysis.md.
+calib_deg: 0.5          # lý do: tiêu chí lô cố định; 40 residual trung vị 1.4–8.5 px không thay thế số đo từng camera/frame.
+calib_min_frames: 3     # lý do: 40 track có 20 frame, 1 track có 8; giữ 3 frame liên tiếp (~0.3 s ở 10 Hz), CSV không có độ dài chuỗi residual vượt ngưỡng.
+moving_px: 6.0          # lý do: chênh trung vị residual xe chạy–đỗ theo sequence chỉ 0.10–0.85 px; giữ 6 px có biên với nền, cần kiểm chênh cùng camera/frame.
+moving_speed_ms: 1.0    # lý do: 25 track chậm 0–0.75 m/s, 16 track chạy 6.77–13.36 m/s; 1 m/s nằm trong khoảng trống giữa hai cụm.
+size_cv: 0.05           # lý do: 40/41 track <=0.0210, riêng seq01 track3=0.1111; 0.05 nằm giữa hai cụm, luật thực tế dùng lệch kích thước >2*0.05=10% so 3 frame đầu.
+yaw_jump_deg: 90        # lý do: 40/41 track có max yaw jump=0°, seq03 track2=180°; 90° là trung điểm khoảng trống, bắt cú lật mà không đặt sát đuôi.
+v_max_car_ms: 50        # lý do: speed_ms trung vị track tối đa 13.36 m/s; không suy ngưỡng tốc độ tức thời từ trung vị, giữ 50 và kiểm lại từng bước trong báo cáo.
+no_support_frames: 3    # lý do: seq04 track90 có 8 frame và residual trống, chưa đủ kết luận ghost; CSV không có số điểm/chuỗi mất hỗ trợ, giữ 3 frame chờ luật no_support.
+min_points: 10          # lý do: cả 4 CSV thiếu số điểm LiDAR trong box; giữ mặc định 10, không suy số điểm từ residual trống.
+match_gate_px: 120      # lý do: 40 residual trung vị đo được tối đa 8.5 px, nhưng không có đuôi residual từng frame; giữ cổng mặc định để tránh loại mất mẫu lỗi.
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}  # lý do: 40/41 l_mean=4.21–4.90 m, seq04 track5=9.50 m; giữ khoảng l tách đuôi, CSV thiếu w/h và kích thước từng frame nên giữ mặc định.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]  # lý do: giữ đủ 6 luật nhánh A, yaw_flip là đầu ra của size_drift; không sửa mã luật.
