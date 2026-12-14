@@ -38,7 +38,8 @@ Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 
 - [ ] Cùng **Phạm Đức Manh** kết luận cờ cam03 và nhận xét sequence 02. Hiện cờ cam03 đã có quan sát nhưng `correct` đang để trống. Sáu cờ ở sequence 03–04 cần nhóm phân chia xác nhận theo phân công.
 - [x] Rà nhu cầu điều chỉnh ngưỡng dựa trên số liệu hiện có. Phần đề xuất của Quang giữ nguyên bộ ngưỡng, ghi lý do trong `check_report.md`.
 - [ ] Khi nhóm có kết luận làm thay đổi ngưỡng trước khóa, cập nhật lý do và nhờ **Lê Tuấn Khôi** chạy lại sequence 01–04, đối chiếu lại cờ và báo cáo.
-- [x] Pull bản chung đã nhận cập nhật của **Nguyễn Trường Giang**. Nhật ký hiện có hai dòng cam03 ở frame 7–8, track 7, reviewer P1.
+- [x] Pull main tại `4c7febe`, đã nhận nhật ký và báo cáo bàn giao mới nhất của **Nguyễn Trường Giang**. Nhật ký có hai dòng cam03 ở frame 7–8, track 7, reviewer P1.
+- [x] Tổng hợp danh sách phát hiện đã xác nhận và các trường hợp còn thiếu camera/frame trong mục 5 của báo cáo cá nhân để Giang đối chiếu. Số lượt đã ghi và xác minh là 2/30. Hiện chưa có phát hiện mới của Quang ở sequence 03–04 hoặc 05.
 - [ ] Sau khi Quang xác nhận hai chi tiết lịch sử còn thiếu, phối hợp **Nguyễn Trường Giang** đối chiếu số lượt đầy đủ trước khi khóa ngưỡng.
 - [ ] Xác nhận **Lê Tuấn Khôi** và **Bùi Thị Trường** đã khóa kết quả T1–T3, tạo và push `lock-d27` trước khi nhận sequence 05.
 
@@ -70,4 +71,16 @@ Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 
 
 Các phần viết, phân tích và chuẩn bị trình bày có đủ dữ liệu đã được hoàn thiện. Hai chi tiết về lịch sử mở ảnh ở T3 cần Quang xác nhận thực tế. Các bước thống nhất với Phạm Đức Manh, hoàn thiện nhật ký, khóa tag, hold-out và trình bày/nộp được thực hiện theo tiến độ của nhóm.
 
-Lần kiểm tra sau khi hoàn thiện báo cáo cho kết quả `flags` đạt cấu trúc, `submit` chưa đạt. Các tệp nhóm còn thiếu gồm `flags_holdout.csv`, `qc6.csv`, `decision.md`, `present.pdf`, báo cáo nhóm còn chỗ điền mẫu và ba báo cáo cá nhân chưa có. Báo cáo và nhật ký mới của Giang đã được tích hợp từ main. Các việc này cần phối hợp theo người phụ trách trong `CHECKLIST-THANH-VIEN.md`.
+Lần kiểm tra sau khi nhận báo cáo mới của Giang cho kết quả `flags` đạt cấu trúc, `submit` chưa đạt. Các tệp nhóm còn thiếu gồm `flags_holdout.csv`, `qc6.csv`, `decision.md`, `present.pdf`, báo cáo nhóm còn chỗ điền mẫu và ba báo cáo cá nhân chưa có. Báo cáo và nhật ký mới của Giang đã được tích hợp từ main. Các việc này cần phối hợp theo người phụ trách trong `CHECKLIST-THANH-VIEN.md`.
+
+
+## Đối chiếu yêu cầu Giang và phần Quang
+
+| Việc được nhắc | Trạng thái và phần Quang cần phối hợp |
+| --- | --- |
+| Gửi phát hiện để Giang ghi lượt | Đã tổng hợp ở mục 5 báo cáo cá nhân. Hai cặp cam03 frame 7–8 đã có trong nhật ký. Lịch sử camera khi xem track 3 và frame khi so cam05 còn cần Quang xác nhận. |
+| Chốt đúng/sai cờ cam03 | Chờ Quang và Phạm Đức Manh thống nhất. Cột correct đang để trống. |
+| Sáu cờ sequence 03–04 | Nhóm phân chia lượt xem theo kế hoạch của Giang. Quang tham gia theo phân công thực tế và bàn giao phát hiện nếu có. |
+| Tag khóa, hold-out, PDF, báo cáo nhóm | Lê Tuấn Khôi và Bùi Thị Trường phụ trách các bước nhóm đã phân công. Quang rà ngưỡng khóa và báo cáo khi có kết quả. |
+| QC và quyết định | Phạm Đức Manh phụ trách. Quang cung cấp số đo và giới hạn ngưỡng để đối chiếu. |
+| Báo cáo cá nhân | Báo cáo Quang đã có đủ nội dung và ba câu Exit ticket. Lê Tuấn Khôi, Phạm Đức Manh, Bùi Thị Trường cần bổ sung báo cáo của mình để đủ bộ hồ sơ. |
