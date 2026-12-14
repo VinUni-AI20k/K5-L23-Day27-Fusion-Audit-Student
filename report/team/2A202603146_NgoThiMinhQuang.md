@@ -6,7 +6,9 @@
 - MSSV: 2A202603146.
 - Email: chưa được khai báo trong TEAM.md.
 - Bí danh và vai trò: P1, trưởng guideline, chốt ngưỡng nhánh A; phụ trách sequence 02.
-- Trạng thái: hoàn thành phần phân tích và chạy script; phần xác minh CVAT đang chờ thực hiện, chưa phải báo cáo nghiệm thu cuối cùng.
+- Trạng thái: hoàn thành phân tích, chạy script, chuẩn bị CVAT và hồ sơ phản hồi hai mẫu seq02 từ ảnh đã gửi. Track8 còn nghi vấn cần kiểm thêm; chờ Trại nghiệm thu nhật ký và Hương chốt QC, chưa kết luận Release.
+
+Đã chuẩn bị task CVAT Day27 seq02: sao lưu và cập nhật CVAT 2.83 lên 2.84, tạo task #60 D27-NHOM01-seq02 với 20 frame, ba camera được hiệu chuẩn và 10 track/200 cuboid. Đọc lại annotation để đối chiếu giữ nguyên tọa độ, kích thước, yaw và track_id. Đây là kiểm tra thiết lập bằng số liệu, chưa xác minh ảnh.
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
@@ -19,7 +21,7 @@ Phân tích 41 track từ track_health_01–04.csv, không sử dụng sequence 
 
 Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạo bốn bảng health từ dữ liệu practice và đối chiếu khớp từng dòng với CSV đã push. Dũng đã hoàn thiện T1 tại commit 0a5811f và merge phần ngưỡng/báo cáo Quang qua PR #1 vào main 554bdc9. Sau đồng bộ, checkpoint thresholds đầy đủ PASS; checkpoint flags còn thiếu audit_log.csv do P3 quản lý.
 
-**Một cờ đã xem trên CVAT:** chưa có. Sequence 02 có 0 cờ; P3 Trại đã cấp 2–3 lượt kiểm mẫu xe đỗ và xe chạy, ưu tiên track8 (median_residual_px=4.6). Chưa mở ảnh, chưa ghi checked/correct, chưa có kết luận đúng/sai. Điểm đề xuất cần báo trước nằm trong ket-qua/handoff_quang_seq02.md.
+**Một cờ đã xem trên CVAT:** seq02 không có cờ, vì vậy ghi kiểm mẫu không cờ thay vì bịa một cờ đã xác nhận. Đã cung cấp ảnh frame10/cam03; trợ lý đối chiếu thuộc tính track_id=4/8 và hỗ trợ nhận xét. Track4 gần khớp; track8 có hộp lớn bị cắt ở mép dưới và lệch đường biên, cần kiểm thêm. Residual tâm từ script tương ứng 1.55/18.72 px; chưa có phép đo pixel độc lập trên screenshot. Hồ sơ sáu mục ở review_quang_seq02.csv, nhận xét và giới hạn ở review_quang_seq02.md.
 
 **Điều chỉnh cách diễn giải khi kiểm thêm số liệu:** ban đầu bảng health chỉ cho thấy max residual trung vị track là 8.5 px, thấp hơn 8.73 px tương đương 0.5°. Sau khi kiểm dữ liệu theo camera/frame, seq01 cam03 frame8–19 vẫn báo 1.10°. Vì vậy không dùng trung vị gộp để kết luận camera đạt hoặc đổi tiêu chí calib_deg. Đây là thay đổi cách diễn giải số liệu trong quá trình phân tích, không phải một trải nghiệm quan sát ảnh đã thực hiện.
 
@@ -29,12 +31,14 @@ Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạ
 
 - ket-qua/thresholds.yaml: cấu hình và lý do từng ngưỡng.
 - ket-qua/threshold_analysis.md: phân bố 41 track, giới hạn suy luận và kiểm lại số liệu.
-- ket-qua/flags_01.csv đến flags_04.csv: kết quả máy; checked/correct chưa điền.
+- ket-qua/flags_01.csv đến flags_04.csv: kết quả các luật; cập nhật checked/correct của thành viên khác lấy theo main. Seq02 không có dòng cờ, không tạo cờ giả từ hai mẫu kiểm.
 - ket-qua/check_report.md: tám cờ và số đo tách hai dấu hiệu cảm biến.
 - ket-qua/handoff_quang_seq02.md: phân lượt được cấp, số đo seq02 và điểm đề xuất để báo trước khi mở.
 - ket-qua/seq02_sample_metrics.csv: residual máy theo frame cho track4/8 trên cam03, mọi dòng visual_checked=no. Frame10 track8=18.72 px nhưng chênh trung vị cả nhóm chạy–chậm=-0.02 px; không có frame cam03 nào vượt ngưỡng chênh 6 px. Đây là lý do vẫn cần kiểm mẫu dù luật không báo cờ.
-- Chưa ghi audit_log.csv; P3 Trại là người giữ sổ. Chưa có đóng góp xác minh vào qc6.csv hoặc decision.md; Hương tổng hợp sau khi nhận bằng chứng.
-- AI hỗ trợ phân tích CSV, chạy script và soạn báo cáo trên số liệu/mã nguồn. Quang cần đối chiếu các con số và bổ sung quan sát CVAT thực tế trước khi nộp cuối.
+- ket-qua/cvat_seq02_setup.md và cvat_seq02_setup.json: task #60 đã nạp đủ dữ liệu/nhãn, calibration và annotation được kiểm bằng metadata; không có ảnh/nhãn nguồn trong các tệp nộp này.
+- ket-qua/review_quang_seq02.md và review_quang_seq02.csv: hai mẫu đã được nhận xét từ ảnh, kèm số đo có nguồn và phản hồi đủ sáu mục cho Trại. Đề xuất Hold cam03/track8/frame10, kiểm thêm trước khi gán nguyên nhân.
+- Chưa ghi audit_log.csv; P3 Trại là người giữ sổ và đối chiếu ngân sách các camera/frame đã xuất hiện trên màn hình. Hương nhận hồ sơ để cập nhật QC6/quyết định; chưa có bằng chứng hai người đã nghiệm thu phản hồi này.
+- AI hỗ trợ phân tích CSV, chạy script, xem ảnh Quang gửi theo yêu cầu và soạn báo cáo. Quang cần kiểm lại nhận xét và số liệu trước khi nộp; không coi số đo script là số đo độc lập bằng mắt.
 
 ## 4. Exit ticket (3 câu)
 
