@@ -10,19 +10,24 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Phạm vi phụ trách chính: Chuẩn bị và làm đầu mối duy nhất ghi nhận `ket-qua/audit_log.csv`, điều phối thứ tự xem cờ trên CVAT sao cho mỗi luật được kiểm ≥ 3 cờ (hoặc toàn bộ nếu ít hơn), đảm bảo giới hạn 30 lượt cả nhóm / 10 lượt mỗi sequence / 3 lượt mỗi track, và dành quỹ lượt dự phòng cho `sequence_05`.
-- Ngưỡng đã đề xuất và con số làm căn cứ: ...
-  *(Chờ hoàn thiện sau T2 khi nhóm có `ket-qua/track_health_01..04.csv` và chốt `ket-qua/thresholds.yaml`)*
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ...
-  *(Chờ hoàn thiện sau T3 khi nhóm giải nén `data/` và xác nhận cờ thực tế trên CVAT)*
-- Một lần đổi ý khi thấy số liệu mới: ...
-  *(Chờ hoàn thiện sau T3–T4 dựa trên số liệu thực tế trong `flags_01..04.csv` / `audit_log.csv`)*
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch hình chiếu trung vị (px) giữa **xe đỗ** và **xe chạy** trên cùng một camera và cùng khoảng frame. Nếu cả xe đỗ lẫn xe chạy đều lệch một khoảng tương đương nhau và nhảy bậc từ một frame k rồi giữ nguyên (vượt tiêu chí lô 0,5° ≈ 9 px tại tâm ảnh với fx = 1000 px) thì là lỗi **calibration** (`SNS`). Nếu xe đỗ vẫn khớp nhưng chỉ xe chạy bị lệch theo hướng di chuyển và độ lệch tăng theo vận tốc thì là lỗi **đồng bộ thời gian** (`SNS`/`PRC`). *(Sẽ bổ sung số đo px cụ thể của nhóm sau T3.)*
+- **Quản lý nhật ký và điều phối quỹ 30 lượt:** Khởi tạo và là đầu mối duy nhất cập nhật `ket-qua/audit_log.csv`; đã đối chiếu kết quả chạy T2–T3 của nhóm (41 track trong `track_health_01..04.csv`, 8 cờ trong `flags_01..04.csv`), ghi nhận 2 lượt mở ảnh đầu tiên của P1 trên `sequence_01` (`cam03`, frame 7 và 8, track 7; giữ nguyên nguyên tắc xem lại `track 2` trên cùng ảnh đã mở không tính thêm lượt) và lập kế hoạch ưu tiên kiểm nốt 6 cờ chưa xem trên `sequence_03..04` kèm quỹ dự phòng cho `sequence_05` (mỗi luật hiện chỉ có 1–2 cờ nên bắt buộc xem toàn bộ 8/8 cờ trước mốc `lock-d27`).
+- **Ngưỡng đã đối chiếu / đồng thuận cùng P1 và con số làm căn cứ:** Dựa trên 41 track của 4 sequence trong `ket-qua/track_health_01..04.csv` và phân tích theo frame trong `ket-qua/thresholds.yaml` / `ket-qua/check_report.md`:
+  - `moving_speed_ms: 1.0` tách rõ hai cụm vận tốc: 25/41 track chậm/đỗ (0–0,75 m/s) và 16/41 track chạy (6,77–13,36 m/s).
+  - `moving_px: 6.0` (chênh trung vị xe chạy trừ xe chậm lớn nhất ở `seq01/02/03/04` lần lượt là 3,85 / 4,48 / 13,79 / 4,03 px; riêng `seq02` có 0 cờ, thử hạ về 4 px chỉ phát sinh 1 frame đơn lẻ trên `cam03` và `cam05` chưa đủ 3 frame liên tiếp nên giữ 6,0 px để tránh cờ nhiễu làm hao quỹ 30 lượt).
+  - `calib_min_frames: 3` giữ đoạn `cam03` của `seq01` vượt tiêu chí lô 0,5° suốt 12 frame liên tiếp (frame 8–19) và lọc dao động 1–2 frame.
+- **Một cờ đã xem trên CVAT (`seq / frame / track / camera`, đúng hay sai, vì sao):** ...
+  *(Hiện nhật ký đã ghi 2 lượt xem cờ `calib_step` của P1 tại `sequence_01 / frame 7–8 / track 7 / cam03`; sẽ cập nhật cờ P3 trực tiếp xem và kết luận đúng/sai sau khi nhóm hoàn tất kiểm chứng 6 cờ còn lại của T3 và hold-out T4)*
+- **Một lần đổi ý khi thấy số liệu mới:** ...
+  *(Chưa phát sinh tình huống đảo ngược kết luận đã chốt; sẽ cập nhật sau khi hoàn tất đối chiếu CVAT ở T3–T4)*
+- **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** So sánh độ lệch hình chiếu trung vị (px) giữa **xe đỗ/chậm** và **xe chạy** trên cùng một camera và cùng khoảng frame (theo số đo trong `ket-qua/check_report.md`):
+  - **Calibration (`SNS`):** cả hai nhóm xe cùng tăng độ lệch theo bước nhảy từ một frame k rồi giữ nguyên, vượt tiêu chí lô 0,5° (≈ 8,73 px tại fx = 1000 px). Trên `sequence_01` `cam03`, từ frame 7 sang frame 8, trung vị xe chậm nhảy từ **1,46 px → 19,09 px** và xe chạy nhảy từ **3,49 px → 22,17 px**, trong khi cùng frame 8 trên `cam01` chỉ **2,84 / 2,67 px** và `cam05` chỉ **3,23 / 2,86 px**.
+  - **Đồng bộ thời gian (`SNS`/`PRC`):** xe đỗ/chậm vẫn khớp nhưng xe chạy lệch lớn hơn rõ rệt và tăng theo vận tốc. Trên `sequence_03` `cam05` tại frame 0, xe chậm chỉ lệch **1,56 px** còn xe chạy lệch **14,98 px** (chênh trung vị toàn đoạn frame 0–9 là **9,7 px** — cần xác nhận bằng lượt mở ảnh CVAT ở T3).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): ...
-  *(Đã khởi tạo `ket-qua/audit_log.csv` đúng chuẩn cột từ mẫu; chờ cập nhật tổng số lượt thực tế `X/30`, phân bố theo sequence/track và các dòng bằng chứng cụ thể sau khi hoàn tất T3–T5)*
+- Các dòng đã ghi / phụ trách trong `ket-qua/` (`audit_log.csv`, đối chiếu với `thresholds.yaml`, `flags_01..04.csv`, `check_report.md`): ...
+  - [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv): hiện đã ghi **2 / 30** lượt thực tế (dòng 2–3: `sequence_01`, `cam03`, frame 7 và 8, track 7, reviewer `P1`), trong giới hạn `2/10` lượt của `sequence_01` và `2/3` lượt của track 7; chờ ghi đủ các lượt xác nhận 6 cờ còn lại (`sequence_03..04`), đối chiếu lượt của P1 nếu có mở thêm camera, và lượt hold-out `sequence_05` để chốt tổng `X/30` gửi P5.
+  - Đối chiếu nguồn: [ket-qua/thresholds.yaml](../../ket-qua/thresholds.yaml), [ket-qua/flags_01.csv](../../ket-qua/flags_01.csv) đến [ket-qua/flags_04.csv](../../ket-qua/flags_04.csv), [ket-qua/check_report.md](../../ket-qua/check_report.md).
 
 ## 4. Exit ticket (3 câu)
 
