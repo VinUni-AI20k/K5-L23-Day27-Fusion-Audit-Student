@@ -14,7 +14,12 @@ cd "$CVAT_DIR"
 docker info >/dev/null 2>&1 || { echo "Docker is not running. Start Docker Desktop and retry."; exit 1; }
 [ -f docker-compose.yml ] || { echo "No docker-compose.yml in $CVAT_DIR"; exit 1; }
 
-PROJECT="$(sed -n 's/^name: *//p' docker-compose.yml | head -1)"; PROJECT="${PROJECT:-cvat}"
+PROJECT="$(sed -n 's/^name: *//p' docker-compose.yml | head -1)"
+if [ -f docker-compose.override.yml ]; then
+  OVERRIDE_PROJECT="$(sed -n 's/^name: *//p' docker-compose.override.yml | head -1)"
+  PROJECT="${OVERRIDE_PROJECT:-$PROJECT}"
+fi
+PROJECT="${COMPOSE_PROJECT_NAME:-${PROJECT:-cvat}}"
 CURRENT="$(git describe --tags 2>/dev/null || echo unknown)"
 echo "CVAT in $CVAT_DIR: $CURRENT -> $TARGET (compose project '$PROJECT')"
 
@@ -42,9 +47,13 @@ fi
 echo "1/4 Stopping CVAT and backing up volumes"
 docker compose "${FILES[@]}" stop
 BACKUP="$HOME/cvat-backups/$(date +%Y-%m-%d)-$CURRENT"; mkdir -p "$BACKUP"
+BACKUP_MOUNT="$BACKUP"
+if command -v cygpath >/dev/null 2>&1; then
+  BACKUP_MOUNT="$(cygpath -m "$BACKUP")"
+fi
 for vol in db data keys; do
   docker volume inspect "${PROJECT}_cvat_${vol}" >/dev/null 2>&1 || continue
-  docker run --rm -v "${PROJECT}_cvat_${vol}:/v:ro" -v "$BACKUP:/b" alpine tar czf "/b/cvat_${vol}.tgz" -C /v .
+  MSYS_NO_PATHCONV=1 docker run --rm -v "${PROJECT}_cvat_${vol}:/v:ro" -v "$BACKUP_MOUNT:/b" alpine tar czf "/b/cvat_${vol}.tgz" -C /v .
 done
 ls -lh "$BACKUP"
 

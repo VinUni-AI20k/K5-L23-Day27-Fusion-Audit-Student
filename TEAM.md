@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): T12
+- Lớp / Level: L2A
+- Nhánh thực hiện: chưa thống nhất (A / B / C)
+- Repo nhóm: `K5-L2A-DAY27-T12-FusionAudit`
 
 ## Thành viên
 
@@ -23,9 +23,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: **1**. Có cụm điểm LiDAR tương ứng; cuboid hơi nhỏ, ước lượng lệch khoảng 3% so với cụm điểm. Trên cam01 và cam05, hình chiếu lệch theo chiều cao; chưa thấy xe trên cam03.
+- Xe chạy track: **9**. Có cụm điểm LiDAR tương ứng; cuboid và cụm điểm di chuyển qua các frame. Ở frame 0, cuboid thừa khoảng 1–2% theo quan sát; các frame sau khít hơn. Hình chiếu được quan sát là khớp, không thấy lệch.
+- Nhân chứng đang bất đồng (nếu có): ba nguồn nhìn chung tương đối khớp; riêng track 1, cuboid chưa ôm sát cụm điểm và hình chiếu lệch theo chiều cao trên hai camera nhìn thấy. Các tỷ lệ là ước lượng bằng mắt, chưa phải số đo chính xác. Theo người quan sát, không có phần nào bị che khuất hoặc khó quan sát; riêng track 1 chưa thấy trên cam03.
 
 ## Cá nhân
 
