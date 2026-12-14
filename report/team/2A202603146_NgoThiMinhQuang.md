@@ -1,0 +1,45 @@
+# Báo cáo cá nhân — Ngô Thị Minh Quang — 2A202603146
+
+## 1. Thông tin thành viên
+
+- Họ tên: Ngô Thị Minh Quang.
+- MSSV: 2A202603146.
+- Email: chưa được khai báo trong TEAM.md.
+- Bí danh và vai trò: P1, trưởng guideline, chốt ngưỡng nhánh A; phụ trách sequence 02.
+- Trạng thái: hoàn thành phần phân tích và chạy script; phần xác minh CVAT đang chờ thực hiện, chưa phải báo cáo nghiệm thu cuối cùng.
+
+## 2. Phần việc phụ trách và đóng góp cụ thể
+
+Phân tích 41 track từ track_health_01–04.csv, không sử dụng sequence 05. Chốt ket-qua/thresholds.yaml và ghi lý do từng ngưỡng. Giữ calib_deg=0.5 theo tiêu chí lô.
+
+- Chọn size_cv=0.05: 40/41 track <=0.0210, riêng track3 seq01 là 0.1111. Luật dùng độ lệch kích thước >10% so ba frame đầu, không trực tiếp so CV của bảng health.
+- Chọn moving_speed_ms=1.0: tách 25 track 0–0.75 m/s khỏi 16 track 6.77–13.36 m/s.
+- Chọn yaw_jump_deg=90 thay mặc định 120: 40 track có cực đại 0°, một track 180°. Hai ngưỡng đều tách được cú lật hiện có; chưa khẳng định 90 có precision tốt hơn 120.
+- Các ngưỡng thiếu số liệu trực tiếp như min_points và độ dài chuỗi lỗi được giữ mặc định, ghi rõ giới hạn thay vì gán lý do không có trong CSV.
+
+Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạo bốn bảng health từ dữ liệu practice và đối chiếu khớp từng dòng với CSV đã push. Kiểm riêng cấu hình ngưỡng đạt; checkpoint đầy đủ còn vướng ghi nhận T1 trong TEAM.md.
+
+**Một cờ đã xem trên CVAT:** chưa có. Sequence 02 có 0 cờ; P3 Trại đã cấp 2–3 lượt kiểm mẫu xe đỗ và xe chạy, ưu tiên track8 (median_residual_px=4.6). Chưa mở ảnh, chưa ghi checked/correct, chưa có kết luận đúng/sai. Điểm đề xuất cần báo trước nằm trong ket-qua/handoff_quang_seq02.md.
+
+**Điều chỉnh cách diễn giải khi kiểm thêm số liệu:** ban đầu bảng health chỉ cho thấy max residual trung vị track là 8.5 px, thấp hơn 8.73 px tương đương 0.5°. Sau khi kiểm dữ liệu theo camera/frame, seq01 cam03 frame8–19 vẫn báo 1.10°. Vì vậy không dùng trung vị gộp để kết luận camera đạt hoặc đổi tiêu chí calib_deg. Đây là thay đổi cách diễn giải số liệu trong quá trình phân tích, không phải một trải nghiệm quan sát ảnh đã thực hiện.
+
+**Dấu hiệu phân biệt calibration và đồng bộ:** so xe đỗ và xe chạy trên cùng camera/frame. Seq01 cam03 frame8–19 có trung vị theo frame của hai nhóm lần lượt 18.78/20.41 px, phù hợp dấu hiệu calibration. Seq03 cam05 frame0–9 có 2.06/12.62 px, chênh theo frame trung vị 9.67 px, phù hợp đồng bộ. Cần xác minh bằng ảnh và LiDAR trước khi gán nguyên nhân cuối cùng.
+
+## 3. Bằng chứng và bàn giao
+
+- ket-qua/thresholds.yaml: cấu hình và lý do từng ngưỡng.
+- ket-qua/threshold_analysis.md: phân bố 41 track, giới hạn suy luận và kiểm lại số liệu.
+- ket-qua/flags_01.csv đến flags_04.csv: kết quả máy; checked/correct chưa điền.
+- ket-qua/check_report.md: tám cờ và số đo tách hai dấu hiệu cảm biến.
+- ket-qua/handoff_quang_seq02.md: phân lượt được cấp, số đo seq02 và điểm đề xuất để báo trước khi mở.
+- Chưa ghi audit_log.csv; P3 Trại là người giữ sổ. Chưa có đóng góp xác minh vào qc6.csv hoặc decision.md; Hương tổng hợp sau khi nhận bằng chứng.
+- AI hỗ trợ phân tích CSV, chạy script và soạn báo cáo trên số liệu/mã nguồn. Quang cần đối chiếu các con số và bổ sung quan sát CVAT thực tế trước khi nộp cuối.
+
+## 4. Exit ticket (3 câu)
+
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
+   - Nghi lệch đồng bộ thời gian giữa camera và LiDAR/nhãn. Xe đỗ không đổi vị trí nên vẫn khớp; xe chạy dịch chuyển trong khoảng lệch thời gian nên lệch ảnh. Mã SNS hoặc PRC theo quy định lab. Cần kiểm cùng camera/frame và nhiều xe để loại khả năng nhãn riêng lẻ sai; 10 px một mình chưa đủ kết luận.
+2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
+   - Để sequence 05 là dữ liệu kiểm tra độc lập, tránh chỉnh ngưỡng theo kết quả holdout rồi báo chất lượng quá lạc quan. Khóa commit bằng tag lock-d27 trước khi chạy đúng một lần; không dùng seq05 để chọn ngưỡng. Phần việc hiện tại chưa mở/chạy seq05.
+3. **Cờ implied_speed báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
+   - Hai khả năng là đổi ID giữa hai xe, hoặc cuboid đặt sai tâm/nhảy vị trí. Báo Trại đúng sequence/frame/track_id/camera tại bước bị nhảy, rồi dùng một lượt mở tại frame nghi vấn để so xe thật, điểm LiDAR và cuboid: box ôm một xe khác gợi ý ID swap; box lệch khỏi thân xe/điểm gợi ý sai vị trí. Một frame đơn lẻ có thể chưa chứng minh lịch sử ID; khi chưa đủ bằng chứng phải giữ nghi vấn và xin phân thêm lượt cho frame kề.
