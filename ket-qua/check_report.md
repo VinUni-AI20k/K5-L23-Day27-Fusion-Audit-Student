@@ -49,4 +49,4 @@ foreach ($s in "01","02","03","04") {
 python -m labkit --checkpoint thresholds
 ```
 
-Lần chạy này dùng Python portable 3.12.8 trong local/ (bị Git bỏ qua), numpy 2.5.5 và PyYAML 6.0.4. Cả bốn lệnh bộ kiểm tra thành công. Kiểm cấu hình thresholds riêng PASS; checkpoint thresholds đầy đủ báo TEAM.md còn placeholder mục T1. Test labkit bổ sung thất bại ở dòng 82 vì fixture phụ thuộc tên thành viên mẫu đã được nhóm thay; xem threshold_analysis.md. Chưa đạt checkpoint flags vì chưa có xác minh/nhật ký audit. Không tạo tag lock-d27.
+Lần chạy này dùng Python portable 3.12.8 trong local/ (bị Git bỏ qua), numpy 2.5.5 và PyYAML 6.0.4. Cả bốn lệnh bộ kiểm tra thành công. Sau cập nhật main `554bdc9` (Dũng đã hoàn thiện T1 và merge PR #1), checkpoint thresholds đầy đủ PASS; checkpoint flags báo thiếu `audit_log.csv`. Test labkit bổ sung từng thất bại ở dòng 82 vì fixture phụ thuộc tên thành viên mẫu đã được nhóm thay; xem threshold_analysis.md. Chưa có kết quả xác minh CVAT trong hồ sơ này; việc kiểm cấu trúc không chứng minh cờ đúng/sai. Không tạo tag lock-d27.

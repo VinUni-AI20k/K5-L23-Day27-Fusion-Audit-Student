@@ -17,7 +17,7 @@ Phân tích 41 track từ track_health_01–04.csv, không sử dụng sequence 
 - Chọn yaw_jump_deg=90 thay mặc định 120: 40 track có cực đại 0°, một track 180°. Hai ngưỡng đều tách được cú lật hiện có; chưa khẳng định 90 có precision tốt hơn 120.
 - Các ngưỡng thiếu số liệu trực tiếp như min_points và độ dài chuỗi lỗi được giữ mặc định, ghi rõ giới hạn thay vì gán lý do không có trong CSV.
 
-Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạo bốn bảng health từ dữ liệu practice và đối chiếu khớp từng dòng với CSV đã push. Kiểm riêng cấu hình ngưỡng đạt; checkpoint đầy đủ còn vướng ghi nhận T1 trong TEAM.md.
+Chạy sáu luật có sẵn trên sequence 01–04, thu 2/0/4/2 cờ. Tái tạo bốn bảng health từ dữ liệu practice và đối chiếu khớp từng dòng với CSV đã push. Dũng đã hoàn thiện T1 tại commit 0a5811f và merge phần ngưỡng/báo cáo Quang qua PR #1 vào main 554bdc9. Sau đồng bộ, checkpoint thresholds đầy đủ PASS; checkpoint flags còn thiếu audit_log.csv do P3 quản lý.
 
 **Một cờ đã xem trên CVAT:** chưa có. Sequence 02 có 0 cờ; P3 Trại đã cấp 2–3 lượt kiểm mẫu xe đỗ và xe chạy, ưu tiên track8 (median_residual_px=4.6). Chưa mở ảnh, chưa ghi checked/correct, chưa có kết luận đúng/sai. Điểm đề xuất cần báo trước nằm trong ket-qua/handoff_quang_seq02.md.
 

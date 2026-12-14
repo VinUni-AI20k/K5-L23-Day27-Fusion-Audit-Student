@@ -53,7 +53,19 @@ RULES.md quy định AI chỉ dùng trên số liệu/mã nguồn, không đưa 
 
 ## Bàn giao theo người
 
-- Dũng: duyệt thresholds.yaml và báo cáo số liệu; bổ sung ba nhân chứng T1 trong TEAM.md để qua checkpoint trước khi khóa ngưỡng.
+- Dũng: đã hoàn thiện T1 tại 0a5811f và merge PR #1 vào main 554bdc9. Checkpoint thresholds đầy đủ đã PASS sau đồng bộ. Không còn chờ bổ sung T1 hoặc merge bản ngưỡng; bước khóa tag vẫn thuộc quy trình nhóm sau xác minh.
 - Trại: nhận hai điểm đề xuất trên, theo dõi ngân sách và ghi nhật ký sau khi có kết quả thật.
 - Hương: hiện seq02 chưa được xác minh. Nếu phải tổng hợp QC trước khi xem thì dùng sync_signature=chua_kiem, Hold và điều kiện kiểm mẫu xe đỗ/chạy trên cả ba camera theo quỹ; chưa có mã nguyên nhân xác nhận.
 - Quang: sau khi xem gửi sáu mục cho Trại, chuyển bằng chứng cho Hương và cập nhật phần CVAT trong báo cáo cá nhân. Báo cáo và ngưỡng đã có trên nhánh quang; chưa hoàn tất nghiệm thu CVAT.
+
+## Tình trạng bàn giao sau cập nhật của Dũng
+
+| Phần việc Quang | Trạng thái / bằng chứng |
+| --- | --- |
+| Track Health seq02, phân tích cả 4 sequence, chốt ngưỡng | Hoàn thành; đã có trên main qua PR #1 |
+| Đồng bộ thresholds.yaml và flags_01–04.csv | Hoàn thành; main 554bdc9 chứa các tệp |
+| Checkpoint thresholds sau T1 | PASS |
+| Báo cáo cá nhân và 3 câu Exit ticket | Đã có nội dung, cần bổ sung kết quả CVAT thật |
+| T3: mẫu xe đỗ track4 và xe chạy track8, cam03 frame10 seq02 | Đã cấp 2–3 lượt; chưa có kết quả quan sát trong repo |
+| T5: bằng chứng seq02 cho Hương | Số đo máy đã có; nhận định ảnh còn chờ T3 |
+| Nhật ký mở ảnh | Chưa có audit_log.csv; P3 giữ sổ, không tạo log từ số đo máy |
