@@ -35,4 +35,4 @@ Các giá trị dưới đây là trung vị khoảng cách giữa **tâm cuboid
 
 Phần phân tích của Quang đề xuất giữ bộ ngưỡng hiện tại. Các rủi ro đã ghi gồm lỗi chỉ kéo dài 1–2 frame, lỗi chỉ ảnh hưởng ít xe và detection được ghép với vật thể gần nhau. Phạm Đức Manh cần xác nhận đánh giá này cùng nhận xét sequence 02 trước khi nhóm khóa ngưỡng.
 
-Về nhật ký, Nguyễn Trường Giang đã ghi hai lượt cam03 ở frame 7–8 trên nhánh `2A202603073`, commit `c35f55e`. Lượt xem kích thước track 3 và frame của lượt so cam05 vẫn thiếu thông tin camera/frame từ Quang. Chi tiết phản hồi nằm trong mục 5 của báo cáo cá nhân Quang. [Báo cáo Quang](../report/team/2A202603056_NguyenVietQuang.md)
+Về nhật ký, Hai lượt cam03 ở frame 7–8 do Nguyễn Trường Giang ghi tại commit `c35f55e` đã được tích hợp vào main tại `922fe18` và đã pull về nhánh của Quang. Lượt xem kích thước track 3 và frame của lượt so cam05 vẫn thiếu thông tin camera/frame từ Quang. Chi tiết phản hồi nằm trong mục 5 của báo cáo cá nhân Quang. [Báo cáo Quang](../report/team/2A202603056_NguyenVietQuang.md)

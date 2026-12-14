@@ -56,7 +56,7 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
 - Đã phân tích bốn bảng `track_health_01.csv` đến `track_health_04.csv`, có tổng cộng 41 track. [Bảng sequence 01](../../ket-qua/track_health_01.csv), [sequence 02](../../ket-qua/track_health_02.csv), [sequence 03](../../ket-qua/track_health_03.csv), [sequence 04](../../ket-qua/track_health_04.csv)
 - Đã điền ngưỡng và lý do. Checkpoint `thresholds` và `flags` đã đạt kiểm tra cấu trúc ở lần kiểm tra gần nhất. Nội dung ngưỡng và các cờ vẫn cần nhóm đánh giá. [Tệp ngưỡng](../../ket-qua/thresholds.yaml)
 - Trong tám cờ, một cờ `size_drift` đã chốt đúng, một cờ `calib_step` đang chờ kết luận sau quan sát ban đầu, sáu cờ ở sequence 03–04 chưa xác nhận trong các tệp hiện có. [Bảng kết quả](../../ket-qua/check_report.md)
-- Nhật ký trên nhánh đang làm việc mới có dòng tiêu đề. Trên nhánh `2A202603073`, Nguyễn Trường Giang đã ghi hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
+- Đã đồng bộ main tại commit `922fe18`, bao gồm hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 do Nguyễn Trường Giang ghi tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
 - Báo cáo và phần phân tích ngưỡng có hỗ trợ AI trên mã và số liệu. Nhóm cần bảo đảm việc dùng AI được coach cho phép. Cách tự kiểm gồm đếm lại phân bố CSV, tính lại các đại lượng theo frame bằng script, đối chiếu CVAT và ghi kết quả vào nhật ký trước khi chốt cờ. [Checklist cá nhân](../../plan.md)
 
 ## 4. Exit ticket
@@ -85,7 +85,7 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
 | cam03 ở frame 7 và 8 | Đã xem track 7 và đối chiếu track 2 trên cùng ảnh. Giang đã ghi hai lượt, track 7 là track đại diện của lượt xem. | Hướng lệch của riêng track 2 theo từng frame chưa được ghi chi tiết. |
 | Lượt nhận xét cam01/cam05 khác cam03 | Đã ghi nhận xét bằng mắt về sự khác biệt giữa các camera. | Frame của lượt so sánh này, nhất là cam05, chưa được ghi. Cam01 đã xem ở T1 là một lượt xác định được riêng. |
 
-Với lượt `size_drift` và lượt so cam05, các tệp hiện tại thiếu lịch sử ảnh đã mở để xác định số lượt. Nguyễn Trường Giang cần nhận xác nhận thao tác thực tế từ Quang trước khi bổ sung nhật ký. Bảng này là phản hồi từ bằng chứng đã có, còn hai chi tiết lịch sử nêu trên đang chờ xác nhận.
+Sau khi pull main và đọc lại nhật ký cùng báo cáo, hai lượt cam03 frame 7–8 đã được đối chiếu với quan sát của Quang. Với lượt `size_drift` và lượt so cam05, các tệp hiện tại vẫn thiếu lịch sử ảnh đã mở để xác định số lượt. Nguyễn Trường Giang cần nhận xác nhận thao tác thực tế từ Quang trước khi bổ sung nhật ký. Bảng này là phản hồi từ bằng chứng đã có, còn hai chi tiết lịch sử nêu trên đang chờ xác nhận.
 
 ## 6. Nội dung chuẩn bị trình bày phần ngưỡng
 

@@ -38,7 +38,8 @@ Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 
 - [ ] Cùng **Phạm Đức Manh** kết luận cờ cam03 và nhận xét sequence 02. Hiện cờ cam03 đã có quan sát nhưng `correct` đang để trống. Sáu cờ ở sequence 03–04 cần nhóm phân chia xác nhận theo phân công.
 - [x] Rà nhu cầu điều chỉnh ngưỡng dựa trên số liệu hiện có. Phần đề xuất của Quang giữ nguyên bộ ngưỡng, ghi lý do trong `check_report.md`.
 - [ ] Khi nhóm có kết luận làm thay đổi ngưỡng trước khóa, cập nhật lý do và nhờ **Lê Tuấn Khôi** chạy lại sequence 01–04, đối chiếu lại cờ và báo cáo.
-- [ ] Xác nhận nhật ký đã được **Nguyễn Trường Giang** cập nhật đầy đủ và tích hợp vào bản chung. Nhánh của Giang tại commit `c35f55e` có hai dòng cam03, frame 7–8. Nhánh đang làm việc hiện vẫn có bản nhật ký chỉ gồm tiêu đề cột.
+- [x] Pull bản chung đã nhận cập nhật của **Nguyễn Trường Giang**. Nhật ký hiện có hai dòng cam03 ở frame 7–8, track 7, reviewer P1.
+- [ ] Sau khi Quang xác nhận hai chi tiết lịch sử còn thiếu, phối hợp **Nguyễn Trường Giang** đối chiếu số lượt đầy đủ trước khi khóa ngưỡng.
 - [ ] Xác nhận **Lê Tuấn Khôi** và **Bùi Thị Trường** đã khóa kết quả T1–T3, tạo và push `lock-d27` trước khi nhận sequence 05.
 
 ## T4 · 80–95 phút — Đối chiếu ngưỡng đã khóa
@@ -69,4 +70,4 @@ Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 
 
 Các phần viết, phân tích và chuẩn bị trình bày có đủ dữ liệu đã được hoàn thiện. Hai chi tiết về lịch sử mở ảnh ở T3 cần Quang xác nhận thực tế. Các bước thống nhất với Phạm Đức Manh, hoàn thiện nhật ký, khóa tag, hold-out và trình bày/nộp được thực hiện theo tiến độ của nhóm.
 
-Lần kiểm tra sau khi hoàn thiện báo cáo cho kết quả `flags` đạt cấu trúc, `submit` chưa đạt. Các tệp nhóm còn thiếu gồm `flags_holdout.csv`, `qc6.csv`, `decision.md`, `present.pdf`, báo cáo nhóm còn chỗ điền mẫu và ba báo cáo cá nhân chưa có. Báo cáo Giang trên nhánh đang làm việc vẫn là bản cũ. Các việc này cần phối hợp theo người phụ trách trong `CHECKLIST-THANH-VIEN.md`.
+Lần kiểm tra sau khi hoàn thiện báo cáo cho kết quả `flags` đạt cấu trúc, `submit` chưa đạt. Các tệp nhóm còn thiếu gồm `flags_holdout.csv`, `qc6.csv`, `decision.md`, `present.pdf`, báo cáo nhóm còn chỗ điền mẫu và ba báo cáo cá nhân chưa có. Báo cáo và nhật ký mới của Giang đã được tích hợp từ main. Các việc này cần phối hợp theo người phụ trách trong `CHECKLIST-THANH-VIEN.md`.
