@@ -1,84 +1,72 @@
 # Checklist Day 27 — Nguyễn Viết Quang
 
 - **MSSV:** 2A202603056 · **Bí danh:** P1 · **Vai trò:** Trưởng guideline, phân tích phân bố và chốt ngưỡng.
-- Đánh dấu `[x]` khi hoàn thành. Mốc phút tính từ lúc bắt đầu lab; các lệnh chạy tại thư mục gốc repo bằng Bash / Git Bash.
-- Nguồn phân công: [TEAM.md](TEAM.md) và [CHECKLIST-THANH-VIEN.md](CHECKLIST-THANH-VIEN.md).
+- Tích `[x]` khi công việc có bằng chứng hoàn thành. Các mục cần quan sát thực tế, thống nhất với nhóm hoặc thực hiện trên LMS được giữ mở cho đến khi có xác nhận.
+- Phân công gốc nằm trong [TEAM.md](TEAM.md) và [CHECKLIST-THANH-VIEN.md](CHECKLIST-THANH-VIEN.md). Quy định nộp nằm trong [SUBMISSION.md](SUBMISSION.md).
 
-## Trước buổi lab — Tóm tắt cần nhớ
+## Trước buổi lab — Các lưu ý cần nhớ
 
-- **Vai P1:** xem phân bố track của cả bốn sequence, chọn ngưỡng có căn cứ bằng số liệu và giải thích cho nhóm. Giữ `calib_deg: 0.5`; khóa ngưỡng trước khi xem sequence 05.
-- **Chỉ số chính:** `speed_ms` là tốc độ (m/s), `l_mean` là chiều dài trung bình, `size_cv` là độ biến thiên kích thước, `max_yaw_jump_deg` là độ nhảy hướng lớn nhất, `median_residual_px` là độ lệch hình chiếu trung vị (px). Chọn ngưỡng dựa trên vùng thông thường và các giá trị bất thường, không đặt sát trung vị.
-- **Phân biệt lỗi:** xe đỗ và xe chạy cùng lệch gợi ý lỗi calibration; xe đỗ khớp nhưng xe chạy lệch, tăng theo tốc độ, gợi ý lỗi đồng bộ. Đối chiếu số liệu và ảnh trước khi kết luận.
-- **Lượt xem:** cả nhóm tối đa 30 lượt mở ảnh, 10 lượt mỗi sequence, 3 lượt mỗi track; lượt làm quen frame 0 sequence 01 không tính. Chỉ P3 ghi nhật ký chung.
+Chọn ngưỡng từ cả bốn sequence. `speed_ms` là tốc độ trung vị theo track, `size_cv` là độ biến thiên kích thước, `max_yaw_jump_deg` là bước nhảy hướng lớn nhất và `median_residual_px` là độ lệch trung vị. Cần dữ liệu theo frame để đánh giá thời điểm bắt đầu lỗi, tốc độ đột biến và số điểm trong hộp. Giữ `calib_deg = 0.5`.
+
+Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 lượt/track. Lượt làm quen frame 0 sequence 01 được miễn quỹ. Nguyễn Trường Giang giữ nhật ký chung. Nhóm chỉ dùng AI khi coach cho phép, làm việc với mã và số liệu theo quy định của bài lab.
 
 ## T1 · 0–15 phút — Quan sát ba nhân chứng
 
-- [x] Mở task sequence 01 trên CVAT ở máy được nhóm phân công. Đăng nhập bằng **tên và mật khẩu CVAT thật**; `TAI_KHOAN_CVAT` trong ví dụ là chỗ cần thay, không phải tên tài khoản mặc định.
-- [x] Ghi nhận quan sát ban đầu ở frame 0: Quang báo cuboid 3D bao tương đối vừa xe, một số hộp lệch vị trí nhẹ; đã lưu vào `TEAM.md` và báo cáo cá nhân.
-- [x] Ghi đủ 10 track ở frame 0 vào [TEAM.md](TEAM.md) theo quan sát cuboid so với điểm LiDAR của Quang. Track 1 đại diện nhóm đỗ/chậm, track 7 đại diện nhóm chạy.
-- [x] Trên cam01 ở frame 0, P1 thấy hộp của track 1 (xe đứng im) lệch rất ít so với thân xe, còn hộp của track 7 (xe chạy) lệch khá nhiều.
+- [x] Mở task sequence 01 và ghi nhận quan sát tại frame 0.
+- [x] Ghi đủ 10 track khi đối chiếu cuboid với điểm LiDAR trong `TEAM.md`. Track 1 đại diện nhóm xe chậm, track 7 đại diện nhóm xe chạy.
+- [x] Ghi nhận trên cam01, frame 0, hộp track 1 lệch rất ít, hộp track 7 lệch khá nhiều so với thân xe.
 
-## T2 · 15–40 phút — Phân tích và chốt ngưỡng
+## T2 · 15–40 phút — Phân tích và đề xuất ngưỡng
 
-- [x] Có đủ bốn bảng `ket-qua/track_health_01.csv` đến `ket-qua/track_health_04.csv` và tệp `ket-qua/thresholds.yaml` để phân tích.
-- [x] Mở cả bốn CSV; so sánh các chỉ số, giá trị trung vị, vùng thông thường và giá trị bất thường. Ghi số lượng track và các con số thực tế làm căn cứ.
-- [x] Lập đề xuất ngưỡng từ bốn sequence và ghi các trường hợp cần rà trong `ket-qua/thresholds.yaml` và `ket-qua/check_report.md`.
-- [ ] Trao đổi với P4 về các trường hợp có thể bỏ sót khi lỗi kéo dài 1–2 frame hoặc chỉ xuất hiện trên ít xe.
-- [x] Sửa `ket-qua/thresholds.yaml`: giữ `calib_deg: 0.5`; ghi `# lý do:` kèm số liệu thật sau từng dòng ngưỡng cần giải thích. Đây là đề xuất ban đầu, cần nhóm rà và xác nhận trước khi khóa.
-- [x] Rà sáu ngưỡng checkpoint yêu cầu: `calib_min_frames`, `size_cv`, `yaw_jump_deg`, `v_max_car_ms`, `no_support_frames`, `moving_px`; mẫu còn có `moving_speed_ms` cần ghi lý do. Với ngưỡng số frame hoặc chênh lệch xe đỗ/xe chạy, bổ sung căn cứ từ dữ liệu theo frame/kết quả kiểm tra khi cần.
-- [x] Chạy checkpoint sau khi rà đủ sáu lý do và giữ `calib_deg: 0.5`.
+- [x] Phân tích bốn bảng `track_health_01.csv` đến `track_health_04.csv`, tổng cộng 41 track.
+- [x] Hoàn thiện `ket-qua/thresholds.yaml`, ghi đủ lý do cho sáu ngưỡng bắt buộc và giữ `calib_deg: 0.5`.
+- [x] Nêu rõ dữ liệu còn thiếu trong bảng track health và bổ sung số đo theo frame từ script của repo.
+- [x] Chạy `python -X utf8 -m labkit --checkpoint thresholds`. Kết quả đạt cấu trúc.
+- [x] Chuẩn bị nhận xét về rủi ro bỏ sót lỗi ngắn 1–2 frame, lỗi chỉ ảnh hưởng ít xe và khả năng ghép nhầm detection trong `ket-qua/check_report.md`.
+- [ ] Cùng **Phạm Đức Manh** thống nhất ngưỡng và các giới hạn trên trước khi nhóm khóa ngưỡng. Ghi nhận sự thống nhất thực tế vào báo cáo.
 
-  ```bash
-  python -X utf8 -m labkit --checkpoint thresholds
-  ```
+## T3 · 40–80 phút — Giải thích và xác nhận cờ
 
-  Đã đạt kiểm tra cấu trúc (mã thoát 0). P2 tự tính lại các trường hợp ghi trong YAML trước khi chạy T3. Nhóm rà ngưỡng và xác nhận các cờ trên CVAT.
+- [x] Đọc tám cờ từ bốn CSV, ghi giải thích theo ngưỡng trong `ket-qua/check_report.md`.
+- [x] Rà sequence 02 có 0 cờ. Đề xuất giữ ngưỡng hiện tại, đã ghi số đo và giới hạn của nhận xét.
+- [x] Xác nhận thay đổi chiều dài track 3, sequence 01, từ 4,35 m ở frame 9 lên 5,44 m ở frame 10 và 19. Cờ `size_drift` được ghi đúng.
+- [x] Ghi quan sát track 7 trên cam03 ở frame 7 và 8, lần lượt lệch trái và lệch trái, xuống dưới.
+- [x] Ghi so sánh track 7 lệch nhiều hơn track 2 trên cam03.
+- [x] Chuẩn bị bảng độ lệch trung vị xe chậm/xe chạy và nhận xét để **Phạm Đức Manh** đối chiếu. Ở seq01 cam03 frame 8, hai nhóm có số đo 19,09 và 22,17 px.
+- [x] Soạn phản hồi cho **Nguyễn Trường Giang** và **Lê Tuấn Khôi** về các ảnh đã mở trong mục 5 của báo cáo cá nhân. Đã xác định cam01 frame 0 và cam03 frame 7–8.
+- [ ] **Quang xác nhận hai chi tiết lịch sử còn thiếu** để Nguyễn Trường Giang hoàn thiện log. Khi xem kích thước track 3 ở frame 9/10/19 có mở ảnh camera nào không, và lượt so cam05 với cam03 diễn ra ở frame nào. Nếu có mở ảnh, cần đúng cặp frame/camera của từng lượt.
+- [ ] Cùng **Phạm Đức Manh** kết luận cờ cam03 và nhận xét sequence 02. Hiện cờ cam03 đã có quan sát nhưng `correct` đang để trống. Sáu cờ ở sequence 03–04 cần nhóm phân chia xác nhận theo phân công.
+- [x] Rà nhu cầu điều chỉnh ngưỡng dựa trên số liệu hiện có. Phần đề xuất của Quang giữ nguyên bộ ngưỡng, ghi lý do trong `check_report.md`.
+- [ ] Khi nhóm có kết luận làm thay đổi ngưỡng trước khóa, cập nhật lý do và nhờ **Lê Tuấn Khôi** chạy lại sequence 01–04, đối chiếu lại cờ và báo cáo.
+- [ ] Xác nhận nhật ký đã được **Nguyễn Trường Giang** cập nhật đầy đủ và tích hợp vào bản chung. Nhánh của Giang tại commit `c35f55e` có hai dòng cam03, frame 7–8. Nhánh đang làm việc hiện vẫn có bản nhật ký chỉ gồm tiêu đề cột.
+- [ ] Xác nhận **Lê Tuấn Khôi** và **Bùi Thị Trường** đã khóa kết quả T1–T3, tạo và push `lock-d27` trước khi nhận sequence 05.
 
-## T3 · 40–80 phút — Giải thích cờ và hoàn thiện ngưỡng
+## T4 · 80–95 phút — Đối chiếu ngưỡng đã khóa
 
-- [x] Đọc các cờ trong `ket-qua/flags_01.csv` đến `flags_04.csv`; ghi giải thích sơ bộ theo ngưỡng đã chọn vào `ket-qua/check_report.md`.
-- [x] Phân tích sequence 02 có 0 cờ. Đã ghi số liệu, phép thử ngưỡng 4 px và lý do đề xuất giữ 6 px trong `ket-qua/check_report.md`.
-- [ ] Cùng P4 rà nhận xét về seq02 trước khi thống nhất ngưỡng.
-- [ ] Tham gia chọn và xem các cờ giúp phân biệt nguyên nhân; trước khi mở ảnh mới, phối hợp P3 để ghi lượt và kiểm tra quỹ. Với mỗi luật, nhóm xem ít nhất 3 cờ hoặc tất cả nếu có ít hơn 3.
-
-  **Đã xác nhận cờ đầu tiên:** sequence 01, track 3, `size_drift`, frame 10–19. Quang thấy chiều dài từ 4.35 ở frame 9 tăng lên 5.44 ở frame 10 và giữ như frame 10 tại frame 19; đã đánh dấu cờ đúng. Chưa có xác nhận hộp có ôm đúng xe hay không. Nếu đã mở ảnh camera mới, phối hợp P3 ghi nhật ký theo quy định. Các cờ khác vẫn chưa được xác nhận.
-
-  - [x] So track 7 trên cam03 của sequence 01 ở frame 7 và 8. Quang báo frame 7 lệch trái, frame 8 lệch trái và xuống dưới. Đã lưu quan sát vào báo cáo; cờ `calib_step` đang chờ kết luận đúng/sai.
-  - [ ] **Bước xem tiếp.** Trên cùng hai ảnh cam03 vừa xem, chọn track 2 (xe chậm). Ghi hộp lệch thế nào ở frame 7 và frame 8, mức lệch ở frame 8 có rõ hơn frame 7 không. So với xe chậm để đánh giá dấu hiệu lệch chung của camera.
-- [x] Ghi bảng độ lệch xe chậm và xe chạy trong `ket-qua/check_report.md`, gồm seq01 cam03 ở frame 7–8 và seq03 cam05 ở frame 0.
-- [ ] Trao đổi với P4 sau khi có quan sát CVAT để chốt nhận định calibration hay đồng bộ.
-- [ ] Nếu cần chỉnh ngưỡng **trước phút 80**, sửa giá trị và lý do trong `ket-qua/thresholds.yaml`, diễn giải trong `ket-qua/check_report.md`; báo P2 chạy lại 01–04 và cùng đối chiếu các kết quả liên quan.
-- [ ] Trước khi khóa, đối chiếu với P3 các lượt xem ảnh thực tế. Sau khi đồng bộ main, `ket-qua/audit_log.csv` đã có nhưng mới chứa tiêu đề cột. P3 cần bổ sung các lượt xem thực tế trước khi khóa ngưỡng.
-- [ ] Xác nhận với nhóm ngưỡng đã được khóa bằng tag `lock-d27` và tag đã được push trước khi nhận sequence 05.
-
-## T4 · 80–95 phút — Kiểm tra ngưỡng đã khóa
-
-- [ ] Kiểm tra tệp ngưỡng đang dùng trùng bản đã khóa; nếu lệnh sau không có đầu ra thì tệp hiện tại không khác bản trong tag:
+- [ ] Khi có tag `lock-d27`, kiểm tra ngưỡng đang dùng bằng lệnh dưới đây. Khi tệp trùng bản khóa, lệnh không in khác biệt.
 
   ```bash
   git diff lock-d27 -- ket-qua/thresholds.yaml
   ```
 
-- [ ] Giữ nguyên ngưỡng khi nhóm kiểm tra sequence 05; không chỉnh ngưỡng theo dữ liệu hold-out. Nếu cần xem cờ và còn quỹ, phối hợp P3 trước khi mở ảnh.
+- [ ] Xác nhận bộ ngưỡng giữ nguyên khi **Lê Tuấn Khôi** chạy sequence 05 một lần theo sổ lab. Hiện workspace chưa có sequence 05 hoặc kết quả hold-out.
 
-## T5 · 95–135 phút — Rà kết quả và báo cáo cá nhân
+## T5 · 95–135 phút — Báo cáo cá nhân và đối chiếu cuối
 
-- [ ] Đối chiếu ngưỡng đã khóa với số liệu, các cờ và phần giải thích trong `ket-qua/check_report.md` / báo cáo nhóm; báo người phụ trách khi thấy không nhất quán.
-- [x] Tạo báo cáo cá nhân từ mẫu **nếu chưa có**, để không chép đè nội dung đã viết:
+- [x] Hoàn thiện `report/team/2A202603056_NguyenVietQuang.md` bằng số liệu, quan sát, giới hạn và các tệp bằng chứng.
+- [x] Bổ sung email theo thông tin tác giả commit của tài khoản `quangts2531`. Báo cáo ghi rõ chưa có ví dụ thực tế về một lần đảo ngược kết luận đã xác nhận.
+- [x] Viết đủ ba câu Exit ticket.
+- [x] Đối chiếu báo cáo với ngưỡng và các cờ hiện tại, phân biệt cờ đã chốt với cờ đang chờ nhóm.
+- [ ] Sau khi nhóm có tag, hold-out và báo cáo cuối, rà lại tính nhất quán với đúng commit khóa và báo người phụ trách nếu có sai khác.
 
-  ```bash
-  cp report/team/MSSV_HoTen.md report/team/2A202603056_NguyenVietQuang.md
-  ```
+## T6 · 135–180 phút — Trình bày và nộp
 
-- [ ] Điền thông tin, vai P1, ngưỡng đã đề xuất và số liệu căn cứ; mô tả một cờ đã xem (sequence/frame/track/camera, đúng hay sai và lý do), một lần đổi ý, dấu hiệu phân biệt calibration/đồng bộ và đường dẫn bằng chứng.
-- [ ] Trả lời đủ 3 câu Exit ticket trong báo cáo: xe đỗ khớp/xe chạy lệch; lý do khóa ngưỡng trước sequence 05; hai nguyên nhân có thể của cờ `implied_speed` 80 m/s và một lượt xem để phân biệt. Đã có câu trả lời dự thảo; Quang cần đọc và hoàn thiện.
+- [x] Chuẩn bị nội dung trình bày phần ngưỡng, số liệu và giới hạn trong mục 6 của báo cáo cá nhân.
+- [ ] Đọc lại báo cáo và trình bày phần của Quang cùng nhóm.
+- [ ] Tự nộp URL fork công khai của nhóm lên LMS bằng tài khoản cá nhân. Áp dụng hạn coach công bố. Hạn mặc định GMT+7 là 23:59 cùng ngày cho ca sáng, 11:59 ngày hôm sau cho ca chiều hoặc tối.
 
-## T6 · 135–180 phút — Trình bày và tự nộp
+## Điểm dừng cần xác nhận
 
-- [ ] Trình bày ngưỡng nhóm đã chọn, phân bố và số liệu làm căn cứ; chuẩn bị giải thích cách chọn ngưỡng và giới hạn của kết luận.
-- [ ] Tự nộp URL fork công khai của nhóm lên LMS bằng tài khoản cá nhân. Hạn mặc định GMT+7: ca sáng 23:59 cùng ngày; ca chiều/tối 11:59 hôm sau; ưu tiên hạn coach công bố nếu khác.
+Các phần viết, phân tích và chuẩn bị trình bày có đủ dữ liệu đã được hoàn thiện. Hai chi tiết về lịch sử mở ảnh ở T3 cần Quang xác nhận thực tế. Các bước thống nhất với Phạm Đức Manh, hoàn thiện nhật ký, khóa tag, hold-out và trình bày/nộp được thực hiện theo tiến độ của nhóm.
 
-## Lưu ý
-
-- Không commit dữ liệu, ảnh camera, ảnh chụp CVAT, zip task hoặc mật khẩu; không đưa ảnh dữ liệu vào PDF.
-- Chỉ dùng AI khi coach cho phép, chỉ với mã và số liệu, không đưa ảnh vào; ghi cách nhóm kiểm lại gợi ý.
+Lần kiểm tra sau khi hoàn thiện báo cáo cho kết quả `flags` đạt cấu trúc, `submit` chưa đạt. Các tệp nhóm còn thiếu gồm `flags_holdout.csv`, `qc6.csv`, `decision.md`, `present.pdf`, báo cáo nhóm còn chỗ điền mẫu và ba báo cáo cá nhân chưa có. Báo cáo Giang trên nhánh đang làm việc vẫn là bản cũ. Các việc này cần phối hợp theo người phụ trách trong `CHECKLIST-THANH-VIEN.md`.
