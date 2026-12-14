@@ -44,7 +44,7 @@
   **Đã xác nhận cờ đầu tiên:** sequence 01, track 3, `size_drift`, frame 10–19. Quang thấy chiều dài từ 4.35 ở frame 9 tăng lên 5.44 ở frame 10 và giữ như frame 10 tại frame 19; đã đánh dấu cờ đúng. Chưa có xác nhận hộp có ôm đúng xe hay không. Nếu đã mở ảnh camera mới, phối hợp P3 ghi nhật ký theo quy định. Các cờ khác vẫn chưa được xác nhận.
 
   - [x] So track 7 trên cam03 của sequence 01 ở frame 7 và 8. Quang báo frame 7 lệch trái, frame 8 lệch trái và xuống dưới. Đã lưu quan sát vào báo cáo; cờ `calib_step` đang chờ kết luận đúng/sai.
-  - [ ] **Bước xem tiếp.** Trên cùng hai ảnh cam03 vừa xem, chọn track 2 (xe chậm). Ghi hộp lệch thế nào ở frame 7 và frame 8, mức lệch ở frame 8 có rõ hơn frame 7 không. So với xe chậm để đánh giá dấu hiệu lệch chung của camera.
+  - [x] Đối chiếu xe chạy track 7 với xe chậm track 2 trên cam03. Quang báo track 7 lệch nhiều hơn track 2. Chưa có mô tả riêng hướng và mức lệch của track 2 ở từng frame; chuyển quan sát hiện có cho P4 cùng chốt nhận định.
 - [x] Ghi bảng độ lệch xe chậm và xe chạy trong `ket-qua/check_report.md`, gồm seq01 cam03 ở frame 7–8 và seq03 cam05 ở frame 0.
 - [ ] Trao đổi với P4 sau khi có quan sát CVAT để chốt nhận định calibration hay đồng bộ.
 - [ ] Nếu cần chỉnh ngưỡng **trước phút 80**, sửa giá trị và lý do trong `ket-qua/thresholds.yaml`, diễn giải trong `ket-qua/check_report.md`; báo P2 chạy lại 01–04 và cùng đối chiếu các kết quả liên quan.
@@ -70,8 +70,8 @@
   cp report/team/MSSV_HoTen.md report/team/2A202603056_NguyenVietQuang.md
   ```
 
-- [ ] Điền thông tin, vai P1, ngưỡng đã đề xuất và số liệu căn cứ; mô tả một cờ đã xem (sequence/frame/track/camera, đúng hay sai và lý do), một lần đổi ý, dấu hiệu phân biệt calibration/đồng bộ và đường dẫn bằng chứng.
-- [ ] Trả lời đủ 3 câu Exit ticket trong báo cáo: xe đỗ khớp/xe chạy lệch; lý do khóa ngưỡng trước sequence 05; hai nguyên nhân có thể của cờ `implied_speed` 80 m/s và một lượt xem để phân biệt. Đã có câu trả lời dự thảo; Quang cần đọc và hoàn thiện.
+- [x] Hoàn thiện nội dung báo cáo từ bằng chứng hiện có, gồm ngưỡng và căn cứ, cờ đã xem, dấu hiệu calibration/đồng bộ và đường dẫn bằng chứng. Báo cáo ghi rõ email chưa được cung cấp, camera của lượt xem size_drift chưa được ghi và chưa có ví dụ đảo ngược kết luận thực tế.
+- [x] Viết đủ 3 câu Exit ticket trong báo cáo, gồm nghi vấn đồng bộ, lý do khóa ngưỡng và cách phân biệt hai nguyên nhân của cờ implied_speed. Quang đọc lại để chuẩn bị trình bày.
 
 ## T6 · 135–180 phút — Trình bày và tự nộp
 
