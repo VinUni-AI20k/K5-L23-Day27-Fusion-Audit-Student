@@ -1,4 +1,4 @@
-﻿# Báo cáo cá nhân · Day 27 – Fusion Audit
+# Báo cáo cá nhân · Day 27 – Fusion Audit
 
 ## 1. Thông tin cá nhân
 
@@ -53,6 +53,40 @@ Size drift: Quan sát thấy chiều dài cuboid Track 3 bị phóng đại so v
 - Không chỉnh sửa cuboid hoặc thay đổi Track ID.
 - Đã cập nhật checked=yes và correct=yes trong flags_01.csv.
 
+### T4 – Khóa ngưỡng và kiểm định Holdout
+
+- Tổng hợp kết quả xác minh Sequence 01–04: 8/8 cờ đúng.
+- Hoàn thiện check_report.md và nghiệm thu checkpoint flags.
+- Tạo và push tag lock-d27 tại commit 1a6f0d9.
+- Chạy kiểm định Sequence 05 bằng bộ ngưỡng đã khóa.
+- Không thay đổi ngưỡng hoặc mã luật sau khi khóa.
+- Xác minh ba cờ Holdout bằng ba lượt kiểm tra được P3 cấp.
+
+| Luật | Frame | Camera / Track | Giá trị | Kết quả |
+| --- | --- | --- | --- | --- |
+| calib_step | 12 | cam01 / Track 3 và 8 | 0.75 độ | Đúng |
+| implied_speed | 14–15 | cam01 và 3D / Track 3 | 95 m/s | Đúng |
+| implied_speed | 14–15 | cam01 và 3D / Track 8 | 91 m/s | Đúng |
+
+Tại frame 12, cuboid ôm sát point cloud nhưng hình chiếu của hai xe đều lệch theo cùng một hướng, phù hợp dấu hiệu sai calibration.
+
+Tại frame 14–15, Track 3 và Track 8 bị hoán đổi ID, xác nhận lỗi ID Switch.
+
+- Precision Holdout: 3/3.
+- Tổng số cờ cá nhân xác minh: 5/5.
+- Precision tập thực hành toàn nhóm: 8/8.
+- Recall chưa xác định do chưa có bộ nhãn chuẩn đầy đủ.
+- Checkpoint holdout: PASS.
+
+### T5–T6 – Điều phối và nghiệm thu
+
+- Bàn giao kết quả Holdout cho P3, P4 và P5.
+- Sửa cấu trúc TEAM.md để Labkit đọc đúng năm MSSV.
+- Tổng hợp và nghiệm thu các sản phẩm của thành viên.
+- Thống nhất dừng mở ảnh tại ngân sách dự kiến 14/30 lượt.
+- Giữ Hold đối với các trường hợp chưa đủ bằng chứng.
+- Checkpoint submit: PASS về cấu trúc hồ sơ.
+
 ## 3. Phiếu cá nhân
 
 | Câu | Trả lời |
@@ -102,11 +136,20 @@ Chọn frame xảy ra bước nhảy và camera có khả năng quan sát rõ v�
 - Commit T1: 0a5811f
 - Commit xác minh T3: 14c837a
 
-## 6. Công việc tiếp theo
+## 6. Tổng kết cá nhân
 
-- Tổng hợp kết quả xác minh của các thành viên.
-- Đối chiếu audit_log.csv và ngân sách mở ảnh.
-- Hoàn thiện check_report.md.
-- Khóa ngưỡng bằng tag lock-d27.
-- Chạy kiểm định Holdout Sequence 05.
-- Nghiệm thu hồ sơ và hoàn tất bài nộp nhóm.
+Tôi đã hoàn thành nhiệm vụ P2, bao gồm chuẩn bị môi trường, chạy bộ luật kiểm định, xác minh Sequence 01 và Holdout Sequence 05, khóa ngưỡng, quản lý repository và điều phối quá trình hoàn thiện hồ sơ.
+
+Kết quả xác minh cá nhân đạt 5/5 cờ đúng. Kết quả toàn nhóm đạt 8/8 trên tập thực hành và 3/3 trên Holdout.
+
+Bằng chứng bổ sung:
+
+- ket-qua/flags_holdout.csv
+- ket-qua/check_report.md
+- ket-qua/audit_log.csv
+- ket-qua/qc6.csv
+- ket-qua/decision.md
+- Tag lock-d27
+- Commit khóa ngưỡng: 1a6f0d9
+
+Checkpoint submit đã đạt. Hồ sơ cuối cần được đối chiếu với nhật ký audit và quyết định QC trước khi nộp.
