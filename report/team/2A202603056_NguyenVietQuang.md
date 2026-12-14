@@ -33,7 +33,7 @@ Sequence 02 hiện có 0 cờ. Độ lệch trung vị lớn nhất theo camera/
 
 Cờ `size_drift` của sequence 01, track 3, báo khoảng frame 10–19. Khi xem trên CVAT, chiều dài hộp ở frame 9 là 4,35 m, tăng lên 5,44 m ở frame 10, frame 19 giữ cùng kích thước như frame 10. Mức tăng khoảng 25% vượt mức kích hoạt 10%, phù hợp cờ thay đổi kích thước. Cờ được ghi `checked=yes`, `correct=yes`. Quan sát này xác nhận thay đổi kích thước, còn đánh giá chất lượng hộp cần đối chiếu với xe và điểm LiDAR. Camera của lượt xem này chưa được ghi nhận. [Cờ sequence 01](../../ket-qua/flags_01.csv)
 
-Trên cam03 của sequence 01, khi xem track 7, frame 7 hộp lệch trái, frame 8 lệch trái và xuống dưới. Khi so với xe chậm track 2, track 7 lệch nhiều hơn track 2. Các mô tả này chưa kèm số đo độ lệch của riêng từng xe. Cờ `calib_step` đã có quan sát ban đầu và đang chờ P1 cùng P4 kết luận đúng/sai. [Bảng xác nhận cờ](../../ket-qua/check_report.md)
+Trên cam03 của sequence 01, khi xem track 7, frame 7 hộp lệch trái, frame 8 lệch trái và xuống dưới. Khi so với xe chậm track 2, track 7 lệch nhiều hơn track 2. Các mô tả này chưa kèm số đo độ lệch của riêng từng xe. Sau khi tính lại số đo nhóm và đối chiếu quan sát, P1 đánh giá cờ `calib_step` đúng và đề xuất nguyên nhân calibration. Khoảng frame 8–19 lấy từ script, giá trị cờ 1,10° vượt tiêu chí 0,5°. Các frame đã báo xem trên cam03 vẫn là 7 và 8. Phạm Đức Manh rà tiếp nhận định cho phần QC. [Bảng xác nhận cờ](../../ket-qua/check_report.md)
 
 ### Diễn biến nhận định khi có thêm bằng chứng
 
@@ -49,13 +49,13 @@ Dấu hiệu cần đối chiếu là mức lệch của xe chậm và xe chạy
 | 01 | cam03 | 8 | 19,09 px | 22,17 px |
 | 03 | cam05 | 0 | 1,56 px | 14,98 px |
 
-Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D gần nhất theo script. Detection 2D của lab là dữ liệu mô phỏng. Số đo hai nhóm tăng ở sequence 01 cam03 gợi ý calibration. Ở sequence 03 cam05, chênh lệch hai nhóm gợi ý đồng bộ và cần nhóm xem xác nhận. Việc một xe chạy lệch nhiều hơn một xe chậm cần được xét cùng các số đo và khả năng ghép nhầm detection. [Chi tiết phép đo](../../ket-qua/check_report.md)
+Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D gần nhất theo script. Detection 2D của lab là dữ liệu mô phỏng. P1 dùng số đo hai nhóm cùng tăng ở sequence 01 cam03, cộng với quan sát lệch trên ảnh, để đánh giá cờ calibration đúng. Ở sequence 03 cam05, chênh lệch hai nhóm gợi ý đồng bộ và cần nhóm xem xác nhận. Việc một xe chạy lệch nhiều hơn một xe chậm cần được xét cùng các số đo và khả năng ghép nhầm detection. [Chi tiết phép đo](../../ket-qua/check_report.md)
 
 ## 3. Bằng chứng và trạng thái bàn giao
 
 - Đã phân tích bốn bảng `track_health_01.csv` đến `track_health_04.csv`, có tổng cộng 41 track. [Bảng sequence 01](../../ket-qua/track_health_01.csv), [sequence 02](../../ket-qua/track_health_02.csv), [sequence 03](../../ket-qua/track_health_03.csv), [sequence 04](../../ket-qua/track_health_04.csv)
 - Đã điền ngưỡng và lý do. Checkpoint `thresholds` và `flags` đã đạt kiểm tra cấu trúc ở lần kiểm tra gần nhất. Nội dung ngưỡng và các cờ vẫn cần nhóm đánh giá. [Tệp ngưỡng](../../ket-qua/thresholds.yaml)
-- Trong tám cờ, một cờ `size_drift` đã chốt đúng, một cờ `calib_step` đang chờ kết luận sau quan sát ban đầu, sáu cờ ở sequence 03–04 chưa xác nhận trong các tệp hiện có. [Bảng kết quả](../../ket-qua/check_report.md)
+- Trong tám cờ, P1 đã chốt hai cờ của sequence 01 là đúng, gồm `size_drift` và `calib_step`. Sáu cờ ở sequence 03–04 chưa được xác nhận trong các tệp hiện có. Nhận định cờ cam03 được bàn giao cho Phạm Đức Manh để rà QC. [Bảng kết quả](../../ket-qua/check_report.md)
 - Đã đồng bộ main tại commit `4c7febe`, bao gồm báo cáo bàn giao mới của Giang và hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 do Nguyễn Trường Giang ghi tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
 - Báo cáo và phần phân tích ngưỡng có hỗ trợ AI trên mã và số liệu. Nhóm cần bảo đảm việc dùng AI được coach cho phép. Cách tự kiểm gồm đếm lại phân bố CSV, tính lại các đại lượng theo frame bằng script, đối chiếu CVAT và ghi kết quả vào nhật ký trước khi chốt cờ. [Checklist cá nhân](../../plan.md)
 
@@ -94,4 +94,7 @@ Phần tôi phụ trách là phân tích 41 track và chọn ngưỡng có căn 
 
 Các số đo theo frame bổ sung thông tin mà bảng trung vị theo track chưa thể hiện. Ví dụ, hai bước dịch tâm đạt khoảng 84 m/s trong khi phần lớn bước không quá 14,07 m/s. Ngưỡng 50 m/s giữ hai trường hợp này để nhóm xem xét. Ngưỡng ba frame liên tiếp giúp giảm cờ từ dao động đơn lẻ, đồng thời có nguy cơ bỏ sót hiện tượng ngắn. Tôi giữ `calib_deg = 0.5` theo tiêu chí lô và đề xuất giữ các ngưỡng hiện tại sau khi rà sequence 02 có 0 cờ.
 
-Khi trình bày, tôi sẽ phân biệt bằng chứng số đo, quan sát đã xác nhận và các kết luận đang chờ nhóm chốt. Giới hạn của phần việc hiện tại gồm cờ cam03 chưa có kết luận cuối, nhật ký còn thiếu xác nhận lịch sử mở ảnh và kết quả sequence 05 chưa có. Sau khi nhóm khóa ngưỡng, cần đối chiếu kết quả hold-out và báo cáo cuối với đúng commit của tag.
+Khi trình bày, tôi sẽ phân biệt bằng chứng số đo, quan sát đã xác nhận và các kết luận đang chờ nhóm chốt. P1 đánh giá hai cờ ở sequence 01 là đúng. Phần QC của Phạm Đức Manh vẫn cần đối chiếu nhận định cam03. Các giới hạn hiện tại gồm lịch sử mở ảnh còn thiếu xác nhận và kết quả sequence 05 chưa có. Sau khi nhóm khóa ngưỡng, cần đối chiếu kết quả hold-out và báo cáo cuối với đúng commit của tag.
+
+
+Đánh giá chốt của P1 là giữ bộ ngưỡng hiện tại và ghi cờ `calib_step` của seq01 cam03 là đúng dựa trên số đo và quan sát đã ghi. Phạm Đức Manh tiếp tục rà cho QC và quyết định lô. Hai thông tin lịch sử mở ảnh còn thiếu trong mục 5 vẫn chờ xác nhận từ Quang.

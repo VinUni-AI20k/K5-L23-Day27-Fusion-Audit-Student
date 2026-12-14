@@ -35,7 +35,8 @@ Cả nhóm có quỹ 30 lượt mở ảnh, tối đa 10 lượt/sequence và 3 
 - [x] Chuẩn bị bảng độ lệch trung vị xe chậm/xe chạy và nhận xét để **Phạm Đức Manh** đối chiếu. Ở seq01 cam03 frame 8, hai nhóm có số đo 19,09 và 22,17 px.
 - [x] Soạn phản hồi cho **Nguyễn Trường Giang** và **Lê Tuấn Khôi** về các ảnh đã mở trong mục 5 của báo cáo cá nhân. Đã xác định cam01 frame 0 và cam03 frame 7–8.
 - [ ] **Quang xác nhận hai chi tiết lịch sử còn thiếu** để Nguyễn Trường Giang hoàn thiện log. Khi xem kích thước track 3 ở frame 9/10/19 có mở ảnh camera nào không, và lượt so cam05 với cam03 diễn ra ở frame nào. Nếu có mở ảnh, cần đúng cặp frame/camera của từng lượt.
-- [ ] Cùng **Phạm Đức Manh** kết luận cờ cam03 và nhận xét sequence 02. Hiện cờ cam03 đã có quan sát nhưng `correct` đang để trống. Sáu cờ ở sequence 03–04 cần nhóm phân chia xác nhận theo phân công.
+- [x] Quang chốt đánh giá cờ cam03 đúng dựa trên quan sát đã ghi và số đo hai nhóm cùng tăng, cập nhật `checked=yes`, `correct=yes`, precision 1/1. Khoảng 8–19 lấy từ script. Giữ đề xuất ngưỡng hiện tại và nhận xét sequence 02.
+- [ ] **Phạm Đức Manh** rà đánh giá của Quang cho phần QC. Sáu cờ ở sequence 03–04 cần nhóm phân chia xác nhận theo phân công.
 - [x] Rà nhu cầu điều chỉnh ngưỡng dựa trên số liệu hiện có. Phần đề xuất của Quang giữ nguyên bộ ngưỡng, ghi lý do trong `check_report.md`.
 - [ ] Khi nhóm có kết luận làm thay đổi ngưỡng trước khóa, cập nhật lý do và nhờ **Lê Tuấn Khôi** chạy lại sequence 01–04, đối chiếu lại cờ và báo cáo.
 - [x] Pull main tại `4c7febe`, đã nhận nhật ký và báo cáo bàn giao mới nhất của **Nguyễn Trường Giang**. Nhật ký có hai dòng cam03 ở frame 7–8, track 7, reviewer P1.
@@ -79,7 +80,7 @@ Lần kiểm tra sau khi nhận báo cáo mới của Giang cho kết quả `fla
 | Việc được nhắc | Trạng thái và phần Quang cần phối hợp |
 | --- | --- |
 | Gửi phát hiện để Giang ghi lượt | Đã tổng hợp ở mục 5 báo cáo cá nhân. Hai cặp cam03 frame 7–8 đã có trong nhật ký. Lịch sử camera khi xem track 3 và frame khi so cam05 còn cần Quang xác nhận. |
-| Chốt đúng/sai cờ cam03 | Chờ Quang và Phạm Đức Manh thống nhất. Cột correct đang để trống. |
+| Chốt đúng/sai cờ cam03 | Quang đã đánh giá đúng và điền correct=yes dựa trên số đo cùng quan sát đã ghi. Phạm Đức Manh rà tiếp phần QC. |
 | Sáu cờ sequence 03–04 | Nhóm phân chia lượt xem theo kế hoạch của Giang. Quang tham gia theo phân công thực tế và bàn giao phát hiện nếu có. |
 | Tag khóa, hold-out, PDF, báo cáo nhóm | Lê Tuấn Khôi và Bùi Thị Trường phụ trách các bước nhóm đã phân công. Quang rà ngưỡng khóa và báo cáo khi có kết quả. |
 | QC và quyết định | Phạm Đức Manh phụ trách. Quang cung cấp số đo và giới hạn ngưỡng để đối chiếu. |
