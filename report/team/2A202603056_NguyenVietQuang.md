@@ -56,7 +56,7 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
 - Đã phân tích bốn bảng `track_health_01.csv` đến `track_health_04.csv`, có tổng cộng 41 track. [Bảng sequence 01](../../ket-qua/track_health_01.csv), [sequence 02](../../ket-qua/track_health_02.csv), [sequence 03](../../ket-qua/track_health_03.csv), [sequence 04](../../ket-qua/track_health_04.csv)
 - Đã điền ngưỡng và lý do. Checkpoint `thresholds` và `flags` đã đạt kiểm tra cấu trúc ở lần kiểm tra gần nhất. Nội dung ngưỡng và các cờ vẫn cần nhóm đánh giá. [Tệp ngưỡng](../../ket-qua/thresholds.yaml)
 - Trong tám cờ, một cờ `size_drift` đã chốt đúng, một cờ `calib_step` đang chờ kết luận sau quan sát ban đầu, sáu cờ ở sequence 03–04 chưa xác nhận trong các tệp hiện có. [Bảng kết quả](../../ket-qua/check_report.md)
-- Đã đồng bộ main tại commit `922fe18`, bao gồm hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 do Nguyễn Trường Giang ghi tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
+- Đã đồng bộ main tại commit `4c7febe`, bao gồm báo cáo bàn giao mới của Giang và hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 do Nguyễn Trường Giang ghi tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
 - Báo cáo và phần phân tích ngưỡng có hỗ trợ AI trên mã và số liệu. Nhóm cần bảo đảm việc dùng AI được coach cho phép. Cách tự kiểm gồm đếm lại phân bố CSV, tính lại các đại lượng theo frame bằng script, đối chiếu CVAT và ghi kết quả vào nhật ký trước khi chốt cờ. [Checklist cá nhân](../../plan.md)
 
 ## 4. Exit ticket
@@ -74,18 +74,19 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
    Có thể track bị nhầm ID giữa hai xe hoặc tâm cuboid bị đặt sai ở một frame. Kiểm tra cùng track tại hai frame trước và sau bước nhảy, đối chiếu vị trí xe trên ảnh và điểm LiDAR. Nếu ID chuyển sang một xe khác, nghi nhầm ID. Nếu cùng chiếc xe nhưng hộp nhảy khỏi các điểm thuộc xe, nghi sai vị trí hộp. Cần phối hợp P3 để sử dụng các ảnh đã mở hoặc ghi lượt mở mới theo quỹ của nhóm.
 
 
-## 5. Phản hồi cho Nguyễn Trường Giang và Lê Tuấn Khôi
+## 5. Phản hồi và bàn giao phát hiện cho Nguyễn Trường Giang, Lê Tuấn Khôi
 
-Đã đối chiếu các quan sát ghi trong báo cáo với câu hỏi của hai thành viên. Phản hồi hiện có như sau.
+Đã đối chiếu nhật ký và báo cáo bàn giao mới nhất của Giang trong main tại commit `4c7febe`. Danh sách dưới đây tổng hợp những quan sát Quang đã báo để Giang đối chiếu khi quản lý lượt xem.
 
-| Lượt xem | Thông tin xác định được | Thông tin còn cần Quang xác nhận |
-| --- | --- | --- |
-| `size_drift`, track 3, frame 9/10/19 | Đã xem kích thước hộp 4,35 m rồi 5,44 m trên CVAT. | Có mở ảnh camera hay chỉ nhìn khung 3D. Nếu mở ảnh, cần đúng cặp frame và camera của từng lượt. |
-| cam01 ở frame 0 | Đã xem track 1 và 7 trong T1. Track 1 lệch rất ít, track 7 lệch khá nhiều. | Đây là lượt T1 được miễn quỹ. |
-| cam03 ở frame 7 và 8 | Đã xem track 7 và đối chiếu track 2 trên cùng ảnh. Giang đã ghi hai lượt, track 7 là track đại diện của lượt xem. | Hướng lệch của riêng track 2 theo từng frame chưa được ghi chi tiết. |
-| Lượt nhận xét cam01/cam05 khác cam03 | Đã ghi nhận xét bằng mắt về sự khác biệt giữa các camera. | Frame của lượt so sánh này, nhất là cam05, chưa được ghi. Cam01 đã xem ở T1 là một lượt xác định được riêng. |
+| Sequence | Frame | Camera | Track | Phát hiện Quang đã báo | Trạng thái nhật ký |
+| --- | --- | --- | --- | --- | --- |
+| 01 | 0 | cam01 | 1, 7 | Xe chậm track 1 lệch rất ít, xe chạy track 7 lệch khá nhiều trên ảnh. | Lượt làm quen T1 được miễn quỹ. |
+| 01 | 7 | cam03 | 7, đối chiếu 2 | Hộp track 7 lệch trái. Khi so hai xe, track 7 lệch nhiều hơn track 2. | Đã có dòng trong audit_log, track đại diện 7, reviewer P1. |
+| 01 | 8 | cam03 | 7, đối chiếu 2 | Hộp track 7 lệch trái và xuống dưới. | Đã có dòng trong audit_log, track đại diện 7, reviewer P1. |
+| 01 | 9, 10, 19 | Chưa ghi nhận | 3 | Chiều dài lần lượt 4,35 m, 5,44 m, 5,44 m. | Chờ Quang xác nhận có mở ảnh camera hay chỉ xem khung 3D. |
+| 01 | Chưa ghi nhận | cam05 trong lượt so với cam03 | Chưa ghi rõ | Đã có nhận xét ban đầu về khác biệt giữa các camera. | Chờ Quang xác nhận frame của lượt xem. |
 
-Sau khi pull main và đọc lại nhật ký cùng báo cáo, hai lượt cam03 frame 7–8 đã được đối chiếu với quan sát của Quang. Với lượt `size_drift` và lượt so cam05, các tệp hiện tại vẫn thiếu lịch sử ảnh đã mở để xác định số lượt. Nguyễn Trường Giang cần nhận xác nhận thao tác thực tế từ Quang trước khi bổ sung nhật ký. Bảng này là phản hồi từ bằng chứng đã có, còn hai chi tiết lịch sử nêu trên đang chờ xác nhận.
+Số lượt đã ghi và xác minh vẫn là **2/30**, gồm **2/10** của sequence 01 và **2/3** của track 7. Việc xem track 2 trên chính ảnh đã mở được Giang đối chiếu trong kế hoạch nhật ký. Hai trường hợp chờ xác nhận có thể làm thay đổi số lượt thực tế. Danh sách hiện tại chưa có phát hiện CVAT mới ở sequence 03–04 hoặc sequence 05 để bổ sung. [Nhật ký hiện tại](../../ket-qua/audit_log.csv)
 
 ## 6. Nội dung chuẩn bị trình bày phần ngưỡng
 
