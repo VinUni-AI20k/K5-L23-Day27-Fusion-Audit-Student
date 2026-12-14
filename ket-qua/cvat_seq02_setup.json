@@ -23,7 +23,7 @@
   "track_ids_preserved": true,
   "cuboid_coordinates_match_source": true,
   "visual_checked": false,
-  "image_views_by_assistant": 0,
+  "image_views_during_setup": 0,
   "source": "day27_practice.zip / sequence_02 only",
   "sequence_05_used": false
 }

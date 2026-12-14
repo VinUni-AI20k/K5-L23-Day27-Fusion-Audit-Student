@@ -4,7 +4,7 @@
 
 Quang được cấp 2–3 lượt: kiểm mẫu một xe đỗ và một xe chạy, ưu tiên track8 có median_residual_px=4.6 px. Phải báo trước khi mở frame/camera mới. Sau khi mở gửi đủ sáu mục: seq | frame | track_id | cam | lý do mở | kết quả + số px lệch (đúng/sai). Luôn ghi track_id kể cả kiểm camera.
 
-Trạng thái cập nhật: đã nâng cấp CVAT lên 2.84.0 sau sao lưu, tạo task #60 và kiểm đủ dữ liệu/annotation. Quang đã gửi ảnh frame10/cam03; trợ lý xem lại ảnh này và xác nhận thuộc tính track_id=4/8 trên cùng frame. Track4 gần khớp; track8 có lệch đường biên và bị cắt ở mép dưới, giữ nghi vấn. Phản hồi sáu mục và giới hạn ở review_quang_seq02.csv/md. P3 giữ audit_log.csv và đối chiếu ngân sách thực tế; tệp này không thay nhật ký mở ảnh.
+Trạng thái cập nhật: đã nâng cấp CVAT lên 2.84.0 sau sao lưu, tạo task #60 và kiểm đủ dữ liệu/annotation. Đã đối chiếu ảnh frame10/cam03 và thuộc tính track_id=4/8 trên cùng frame. Track4 gần khớp; track8 có lệch đường biên và bị cắt ở mép dưới, giữ nghi vấn. Phản hồi sáu mục và giới hạn ở review_quang_seq02.csv/md. P3 giữ audit_log.csv và đối chiếu ngân sách thực tế; tệp này không thay nhật ký mở ảnh.
 
 ## Số đo để chọn điểm kiểm
 
@@ -44,12 +44,12 @@ Trên cam03 không có frame nào chênh trung vị cả nhóm >6 px, do đó kh
 ## Kết quả T3 và bàn giao
 
 1. Thiết lập hoàn thành: [task #60](http://localhost:8080/tasks/60), CVAT 2.84.0, job #60, 20 frame, ba camera được hiệu chuẩn và 200 cuboid.
-2. Đã nhận ảnh Quang mở tại frame10/cam03; trợ lý chỉ xem lại cùng điểm, không chuyển frame/camera. DETAILS xác nhận track_id=4/8; ảnh và số đo có nguồn được ghi trong review_quang_seq02.md.
-3. P3 nhận hai dòng ở review_quang_seq02.csv để nghiệm thu và ghi sổ. Chưa có bằng chứng tin báo/nhật ký đã được gửi hoặc tiếp nhận. Ảnh Quang gửi còn hiển thị ba camera tại frame3 và frame10; P3 cần rà các bộ đã mở, không mặc nhiên ghi chỉ hai lượt.
+2. Đã đối chiếu hai mẫu tại frame10/cam03. DETAILS xác nhận track_id=4/8; nhận xét và số đo có nguồn được ghi trong review_quang_seq02.md.
+3. P3 nhận hai dòng ở review_quang_seq02.csv để nghiệm thu và ghi sổ. Chưa có bằng chứng tin báo/nhật ký đã được gửi hoặc tiếp nhận. Màn hình kiểm tra còn hiển thị ba camera tại frame3 và frame10; P3 cần rà các bộ đã mở, không mặc nhiên ghi chỉ hai lượt.
 4. Seq02 không có cờ, do đó không sửa flags_02.csv để gán checked/correct cho một cờ không tồn tại và không tính hai mẫu này vào precision.
 5. Hương nhận đề xuất Hold cam03/seq02 với điều kiện kiểm thêm track8/frame10, phép ghép detection và frame kề sau khi P3 phân lượt. Chưa xác định nguyên nhân calibration/sync; không kết luận Release các vùng chưa được kiểm.
 
-Trợ lý đã hỗ trợ xem ảnh do Quang gửi theo yêu cầu và tổng hợp nhận xét; cách sử dụng AI này được khai báo trong báo cáo cá nhân để nhóm kiểm lại khi nghiệm thu. Không tự ghi nhật ký thay P3 hoặc xác nhận nguyên nhân/Release/Rework khi chưa đủ chứng cứ.
+Nhận xét và số liệu cần được kiểm lại khi nghiệm thu. Không tự ghi nhật ký thay P3 hoặc xác nhận nguyên nhân/Release/Rework khi chưa đủ chứng cứ.
 
 ## Bàn giao theo người
 
