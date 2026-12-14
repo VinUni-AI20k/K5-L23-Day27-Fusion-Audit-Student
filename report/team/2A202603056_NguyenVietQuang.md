@@ -5,7 +5,7 @@
 - Họ tên: Nguyễn Viết Quang
 - MSSV: 2A202603056
 - Bí danh và vai trò: P1 — Trưởng guideline, phân tích phân bố và đề xuất ngưỡng.
-- Email chưa được cung cấp trong phiên làm việc.
+- Email: nguyenvietquang25032001@gmail.com (theo thông tin tác giả commit của tài khoản quangts2531).
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
@@ -56,7 +56,7 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
 - Đã phân tích bốn bảng `track_health_01.csv` đến `track_health_04.csv`, có tổng cộng 41 track. [Bảng sequence 01](../../ket-qua/track_health_01.csv), [sequence 02](../../ket-qua/track_health_02.csv), [sequence 03](../../ket-qua/track_health_03.csv), [sequence 04](../../ket-qua/track_health_04.csv)
 - Đã điền ngưỡng và lý do. Checkpoint `thresholds` và `flags` đã đạt kiểm tra cấu trúc ở lần kiểm tra gần nhất. Nội dung ngưỡng và các cờ vẫn cần nhóm đánh giá. [Tệp ngưỡng](../../ket-qua/thresholds.yaml)
 - Trong tám cờ, một cờ `size_drift` đã chốt đúng, một cờ `calib_step` đang chờ kết luận sau quan sát ban đầu, sáu cờ ở sequence 03–04 chưa xác nhận trong các tệp hiện có. [Bảng kết quả](../../ket-qua/check_report.md)
-- Tại thời điểm hoàn thiện báo cáo này, nhật ký chung mới có dòng tiêu đề, cần P3 ghi lại các lượt mở ảnh thực tế. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. Phần đối chiếu ngưỡng đã khóa với sequence 05 sẽ thực hiện theo tiến độ của nhóm. [Nhật ký chung](../../ket-qua/audit_log.csv)
+- Nhật ký trên nhánh đang làm việc mới có dòng tiêu đề. Trên nhánh `2A202603073`, Nguyễn Trường Giang đã ghi hai lượt cam03 ở frame 7 và 8, track 7, reviewer P1 tại commit `c35f55e`. Mức đã ghi là 2/30 lượt toàn nhóm, 2/10 lượt sequence 01 và 2/3 lượt track 7. Các con số này cần được cập nhật nếu xác nhận có mở thêm ảnh. Tag `lock-d27` và kết quả hold-out chưa có trong workspace. [Nhật ký Giang đã cập nhật](https://github.com/rifujin123/K5-L2A-DAY27-T12-FusionAudit/blob/c35f55e/ket-qua/audit_log.csv)
 - Báo cáo và phần phân tích ngưỡng có hỗ trợ AI trên mã và số liệu. Nhóm cần bảo đảm việc dùng AI được coach cho phép. Cách tự kiểm gồm đếm lại phân bố CSV, tính lại các đại lượng theo frame bằng script, đối chiếu CVAT và ghi kết quả vào nhật ký trước khi chốt cờ. [Checklist cá nhân](../../plan.md)
 
 ## 4. Exit ticket
@@ -72,3 +72,25 @@ Số đo là khoảng cách giữa tâm cuboid chiếu và tâm detection 2D g�
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
 
    Có thể track bị nhầm ID giữa hai xe hoặc tâm cuboid bị đặt sai ở một frame. Kiểm tra cùng track tại hai frame trước và sau bước nhảy, đối chiếu vị trí xe trên ảnh và điểm LiDAR. Nếu ID chuyển sang một xe khác, nghi nhầm ID. Nếu cùng chiếc xe nhưng hộp nhảy khỏi các điểm thuộc xe, nghi sai vị trí hộp. Cần phối hợp P3 để sử dụng các ảnh đã mở hoặc ghi lượt mở mới theo quỹ của nhóm.
+
+
+## 5. Phản hồi cho Nguyễn Trường Giang và Lê Tuấn Khôi
+
+Đã đối chiếu các quan sát ghi trong báo cáo với câu hỏi của hai thành viên. Phản hồi hiện có như sau.
+
+| Lượt xem | Thông tin xác định được | Thông tin còn cần Quang xác nhận |
+| --- | --- | --- |
+| `size_drift`, track 3, frame 9/10/19 | Đã xem kích thước hộp 4,35 m rồi 5,44 m trên CVAT. | Có mở ảnh camera hay chỉ nhìn khung 3D. Nếu mở ảnh, cần đúng cặp frame và camera của từng lượt. |
+| cam01 ở frame 0 | Đã xem track 1 và 7 trong T1. Track 1 lệch rất ít, track 7 lệch khá nhiều. | Đây là lượt T1 được miễn quỹ. |
+| cam03 ở frame 7 và 8 | Đã xem track 7 và đối chiếu track 2 trên cùng ảnh. Giang đã ghi hai lượt, track 7 là track đại diện của lượt xem. | Hướng lệch của riêng track 2 theo từng frame chưa được ghi chi tiết. |
+| Lượt nhận xét cam01/cam05 khác cam03 | Đã ghi nhận xét bằng mắt về sự khác biệt giữa các camera. | Frame của lượt so sánh này, nhất là cam05, chưa được ghi. Cam01 đã xem ở T1 là một lượt xác định được riêng. |
+
+Với lượt `size_drift` và lượt so cam05, các tệp hiện tại thiếu lịch sử ảnh đã mở để xác định số lượt. Nguyễn Trường Giang cần nhận xác nhận thao tác thực tế từ Quang trước khi bổ sung nhật ký. Bảng này là phản hồi từ bằng chứng đã có, còn hai chi tiết lịch sử nêu trên đang chờ xác nhận.
+
+## 6. Nội dung chuẩn bị trình bày phần ngưỡng
+
+Phần tôi phụ trách là phân tích 41 track và chọn ngưỡng có căn cứ từ cả bốn sequence. Hai nhóm tốc độ tách biệt giúp chọn mức 1 m/s. Với kích thước, 38 track có CV bằng 0, hai track khoảng 0,021 và một track đạt 0,1111. Tôi đề xuất `size_cv = 0.05`, tương ứng mức kiểm thay đổi kích thước từng frame trên 10% so với ba frame đầu. Quan sát track 3 cho thấy chiều dài tăng khoảng 25%, phù hợp cờ kích thước thay đổi.
+
+Các số đo theo frame bổ sung thông tin mà bảng trung vị theo track chưa thể hiện. Ví dụ, hai bước dịch tâm đạt khoảng 84 m/s trong khi phần lớn bước không quá 14,07 m/s. Ngưỡng 50 m/s giữ hai trường hợp này để nhóm xem xét. Ngưỡng ba frame liên tiếp giúp giảm cờ từ dao động đơn lẻ, đồng thời có nguy cơ bỏ sót hiện tượng ngắn. Tôi giữ `calib_deg = 0.5` theo tiêu chí lô và đề xuất giữ các ngưỡng hiện tại sau khi rà sequence 02 có 0 cờ.
+
+Khi trình bày, tôi sẽ phân biệt bằng chứng số đo, quan sát đã xác nhận và các kết luận đang chờ nhóm chốt. Giới hạn của phần việc hiện tại gồm cờ cam03 chưa có kết luận cuối, nhật ký còn thiếu xác nhận lịch sử mở ảnh và kết quả sequence 05 chưa có. Sau khi nhóm khóa ngưỡng, cần đối chiếu kết quả hold-out và báo cáo cuối với đúng commit của tag.

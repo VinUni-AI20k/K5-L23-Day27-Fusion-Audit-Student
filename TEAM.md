@@ -13,7 +13,7 @@
 
 | STT | Họ tên | MSSV | Tài khoản | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | --------- | ----- | ------- | ------- |
-| 1 | Nguyễn Viết Quang | 2A202603056 | quangts2531 | | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+| 1 | Nguyễn Viết Quang | 2A202603056 | quangts2531 | nguyenvietquang25032001@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
 | 2 | Lê Tuấn Khôi | 2A202603024 | rifujin123 | | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 | 3 | Nguyễn Trường Giang | 2A202603073 | Derr | truonggiangbg00@gmail.com | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
 | 4 | Phạm Đức Manh | 2A202603079 | PDManh23 | | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
