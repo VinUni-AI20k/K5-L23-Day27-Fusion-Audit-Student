@@ -1,15 +1,15 @@
 # Kết quả chạy sáu luật · sequence 01–04 · nhánh A
 
-Dùng `ket-qua/thresholds.yaml`; không dùng sequence 05. Đây là kết quả máy, chưa xác minh CVAT. Mọi ô checked/correct trong flags để trống. Chưa có lượt mở ảnh trong phần việc này; nhật ký do Trại quản lý.
+Dùng `ket-qua/thresholds.yaml`; không dùng sequence 05. Cập nhật bốn cờ checked=yes/correct=yes của seq01 và seq04 theo main tại 14c837a/9a8882e; seq03 còn chưa xác minh trong các file flags. Bảng dưới đếm cờ, không đếm số ảnh đã mở. Nhật ký/ngân sách do Trại quản lý; hiện chưa có audit_log.csv để đối chiếu độc lập số lượt.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| calib_step | 01 | 1 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
 | moving_only | 03 | 1 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
-| size_plausible | 04 | 1 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
-| size_drift (gồm yaw_flip) | 01, 03 | 2 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
+| size_drift (gồm yaw_flip) | 01, 03 | 2 | 1 | 1 | 0 | 1/1 theo flags; yaw_flip seq03 chưa xem |
 | implied_speed | 03 | 2 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
-| no_support | 04 | 1 | 0 | Chưa xác minh | Chưa xác minh | Chưa xác định (0 đã xem) |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 theo flags trên main |
 
 Đầu ra: flags_01=2, flags_02=0, flags_03=4, flags_04=2 (8 cờ). Sáu luật đều chạy trên cả bốn sequence; bảng chỉ liệt kê sequence có cờ. Không có cờ không đồng nghĩa không có lỗi.
 
@@ -27,7 +27,7 @@ Dùng `ket-qua/thresholds.yaml`; không dùng sequence 05. Đây là kết quả
 
 Trại phân lượt mở, mỗi luật xem ít nhất ba cờ hoặc tất cả nếu ít hơn. Với luật kích thước/hỗ trợ/tốc độ, nhóm chọn camera và frame phù hợp từ dữ liệu trước khi mở; không coi tên cờ là nguyên nhân gốc đã xác nhận. Quang phụ trách đối chiếu seq02 theo điểm mở được phân công.
 
-Sequence 02 không có cờ: size_cv=0, yaw jump=0, tốc độ trung vị tối đa 13.06 m/s, residual trung vị track 1.4–4.6 px. Ngưỡng vẫn bắt các đuôi quan sát được ở sequence khác; chưa có cơ sở nới/siết chỉ để tạo cờ seq02. Cần kiểm mẫu theo quỹ để xem có bỏ sót lỗi, chưa kết luận Release.
+Sequence 02 không có cờ: size_cv=0, yaw jump=0, tốc độ trung vị tối đa 13.06 m/s, residual trung vị track 1.4–4.6 px. Ngưỡng vẫn bắt các đuôi quan sát được ở sequence khác; chưa có cơ sở nới/siết chỉ để tạo cờ seq02. Đã có phản hồi ảnh của hai mẫu frame10/cam03: track4 gần khớp, track8 có hộp bị cắt ở mép dưới và lệch đường biên, cần kiểm thêm; xem review_quang_seq02.md/csv. Residual riêng từ script là 1.55/18.72 px, chênh trung vị cả nhóm tại frame đó -0.02 px. Không tạo cờ giả hoặc cộng hai mẫu không cờ vào precision. Chưa kết luận Release; bàn giao Hương đề xuất Hold cam03/seq02 với điều kiện kiểm lại track8/frame10 và phép ghép detection sau phân lượt của P3.
 
 ## Tách calibration và đồng bộ bằng số đo
 
@@ -49,4 +49,4 @@ foreach ($s in "01","02","03","04") {
 python -m labkit --checkpoint thresholds
 ```
 
-Lần chạy này dùng Python portable 3.12.8 trong local/ (bị Git bỏ qua), numpy 2.5.5 và PyYAML 6.0.4. Cả bốn lệnh bộ kiểm tra thành công. Sau cập nhật main `554bdc9` (Dũng đã hoàn thiện T1 và merge PR #1), checkpoint thresholds đầy đủ PASS; checkpoint flags báo thiếu `audit_log.csv`. Test labkit bổ sung từng thất bại ở dòng 82 vì fixture phụ thuộc tên thành viên mẫu đã được nhóm thay; xem threshold_analysis.md. Chưa có kết quả xác minh CVAT trong hồ sơ này; việc kiểm cấu trúc không chứng minh cờ đúng/sai. Không tạo tag lock-d27.
+Lần chạy này dùng Python portable 3.12.8 trong local/ (bị Git bỏ qua), numpy 2.5.5 và PyYAML 6.0.4. Cả bốn lệnh bộ kiểm tra thành công. Sau cập nhật main `554bdc9` (Dũng đã hoàn thiện T1 và merge PR #1), checkpoint thresholds đầy đủ PASS; checkpoint flags báo thiếu `audit_log.csv`. Test labkit bổ sung từng thất bại ở dòng 82 vì fixture phụ thuộc tên thành viên mẫu đã được nhóm thay; xem threshold_analysis.md. Bốn cờ seq01/04 đã có xác nhận trên main, hai mẫu không cờ seq02 có phản hồi riêng; seq03 và sổ audit còn cần người phụ trách nghiệm thu. Việc kiểm cấu trúc không chứng minh cờ đúng/sai. Không tạo tag lock-d27.
