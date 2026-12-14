@@ -1,1 +1,3 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,7,cam03,P1,xac nhan co calib_step cam03 (frame 7 truoc moc nhay de doi chieu frame 8),"hop track 7 lech trai tren cam03; doi chieu them track 2 (xe cham) tren cung anh thi track 7 lech nhieu hon track 2 (so script 1.46/3.49 px), cho P4 chot"
+sequence_01,8,7,cam03,P1,"xac nhan co calib_step cam03 (frame 8 bat dau doan 8-19, 1.10 deg)","hop track 7 lech trai va xuong duoi tren cam03; doi chieu them track 2 (xe cham) tren cung anh thi track 7 lech nhieu hon track 2 (so script tang len 19.09/22.17 px), cho P4 chot"
