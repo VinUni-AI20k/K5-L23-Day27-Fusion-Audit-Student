@@ -37,8 +37,8 @@ Chỉ giải nén labels/calibration/detections/PCD của sequence 01–04 từ 
 
 Sáu luật chạy thành công: seq01/02/03/04 có 2/0/4/2 cờ; chi tiết và điểm cần mở ở `check_report.md`. Kiểm tốc độ từng bước bổ sung cho thấy cực đại seq01/02/03/04 lần lượt 14.07/13.63/84.46/13.74 m/s; seq03 có đúng hai bước vượt 50 m/s. Phép kiểm này xác nhận khả năng bắt đuôi của ngưỡng đã chọn, không biến trung vị track thành tốc độ tức thời.
 
-Kiểm riêng `labkit.check_thresholds`: PASS, YAML hợp lệ, đủ lý do, calib_deg=0.5. Lệnh checkpoint thresholds đầy đủ còn bị chặn bởi placeholder T1 trong TEAM.md trên main. Cần Dũng điền ba nhân chứng từ quan sát thật; không tự điền để làm xanh checkpoint.
+Kiểm riêng `labkit.check_thresholds`: PASS, YAML hợp lệ, đủ lý do, calib_deg=0.5. Sau khi Dũng hoàn thiện T1 tại commit `0a5811f` và merge PR #1 vào main (`554bdc9`), chạy lại checkpoint thresholds đầy đủ: PASS. Checkpoint flags còn báo thiếu `audit_log.csv`; kết quả kiểm cấu trúc không thay xác minh ảnh.
 
 Chạy thêm `tests/test_labkit.py` gặp AssertionError ở dòng 82: test cố thay tên `Nguyen Van An` để tạo placeholder, trong khi TEAM.md hiện dùng tên thành viên thật nên phép thay không còn tác dụng. Mã tests/labkit/TEAM.md được giữ nguyên; lỗi kiểm thử này chưa được xử lý trong phạm vi chốt ngưỡng.
 
-AI hỗ trợ tổng hợp phân vị, so sánh ngưỡng và chạy script trên số liệu/mã nguồn. Nhóm cần đối chiếu bảng này với CSV, xác minh cờ trên CVAT theo ngân sách do Trại quản lý, rồi Dũng nghiệm thu trước khi khóa ngưỡng. Chưa có xác nhận đúng/sai bằng mắt, chưa quyết định Release/Rework và chưa tính precision.
+AI hỗ trợ tổng hợp phân vị, so sánh ngưỡng và chạy script trên số liệu/mã nguồn. Việc chọn ngưỡng đã hoàn tất trước phần xem ảnh. Sau đó main 14c837a/9a8882e cập nhật bốn cờ seq01/04 đã được người phụ trách xác nhận; phản hồi hai mẫu seq02 có hỗ trợ xem ảnh do Quang gửi theo yêu cầu được khai báo riêng trong review_quang_seq02.md và báo cáo cá nhân. Không điều chỉnh lại ngưỡng theo hai mẫu này. Nhóm cần đối chiếu sổ của Trại và Dũng nghiệm thu trước khi khóa ngưỡng; track8/cam03/frame10 seq02 còn cần kiểm thêm, chưa có quyết định Release/Rework cuối cùng cho seq02.
