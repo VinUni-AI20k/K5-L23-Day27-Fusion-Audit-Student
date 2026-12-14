@@ -42,9 +42,9 @@ Sequence 05 chỉ được sử dụng sau khi tạo tag lock-d27.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 4 (vận tốc 0.36 m/s).
+- Xe chạy track: 10 (vận tốc 13.36 m/s).
+- Nhân chứng đang bất đồng (nếu có): Chưa phát hiện bất đồng đáng kể tại frame 0. Cuboid của hai track ôm sát point cloud và hình chiếu trên camera phù hợp với vật thể. Một số ít điểm LiDAR nằm ngoài biên cuboid nhưng chưa đủ bằng chứng để kết luận lỗi gán nhãn.
 
 ## Cá nhân
 
@@ -55,3 +55,4 @@ Sequence 05 chỉ được sử dụng sau khi tạo tag lock-d27.
 | Bùi Kim Trại | report/team/2A202603176_BuiKimTrai.md |
 | Hoàng Thu Hương | report/team/2A202603143_HoangThuHuong.md |
 | Nguyễn Trọng Hùng | report/team/2A202603147_NguyenTrongHung.md |
+
