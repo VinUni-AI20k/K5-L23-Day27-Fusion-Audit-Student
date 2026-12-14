@@ -20,7 +20,7 @@
 - **Phân biệt Calibration và Đồng bộ thời gian**:
   - `sequence_01 / cam03 / frame 8–19`: trung vị nhóm chậm `18.78 px`, nhóm chạy `20.41 px`, chênh `2.06 px` → cả hai nhóm lệch đều (`calib_step = 1.10° > 0.5°`), xác nhận **Calibration (`SNS`)**.
   - `sequence_03 / cam05 / frame 0–9`: trung vị nhóm chậm `2.06 px`, nhóm chạy `12.62 px`, chênh `9.67 px` (frame 5: xe đỗ `track 6` `0.45 m/s` lệch `2.39 px`, xe chạy `track 9` `11.0 m/s` lệch `8.76 px`, gấp ~3.7 lần) → xe đỗ khớp, chỉ xe chạy lệch, xác nhận **Đồng bộ thời gian (`SNS` / `PRC`)**.
-- **Quỹ lượt mở ảnh**: Tập thực hành (`sequence_01..04`) đã ghi **`9 / 30` dòng** trong `ket-qua/audit_log.csv` (`seq01 = 2`, `seq02 = 1`, `seq03 = 5`, `seq04 = 1`; còn dư 21 lượt để dùng xác minh Hold-out `sequence_05` — P3 cập nhật bổ sung các lượt `seq05` vào `ket-qua/audit_log.csv`, giữ tổng trong hạn mức 30 lượt). Ghi nhận trung thực `track 6` của `sequence_03` xuất hiện trong 4 ảnh; không mở thêm cho `track 4`/`track 6` và không sửa ID để né kiểm tra.
+- **Quỹ lượt mở ảnh**: Đã ghi **`12 / 30` lượt** trong `ket-qua/audit_log.csv` (`seq01 = 2`, `seq02 = 1`, `seq03 = 5`, `seq04 = 1`, `seq05 = 3` tại frame 12, 14, 15 trên `cam01` cho `track 3;8`; `track 3` & `track 8` của `seq05` đã chạm trần 3/3 nên không mở thêm; còn dư **18 lượt**). Ghi nhận trung thực `track 6` của `sequence_03` xuất hiện trong 4 ảnh; không mở thêm cho `track 4`/`track 6` và không sửa ID để né kiểm tra.
 
 ## 3. Kết quả sequence kiểm tra (`sequence_05` — Hold-out)
 
@@ -63,3 +63,4 @@ Tổng hợp quyết định ở **đơn vị nhỏ nhất** (chi tiết đồng
   - `report/team/2A202603143_HoangThuHuong.md` (P4)
   - `report/team/2A202603147_NguyenTrongHung.md` (P5)
 - Phần nâng cao Xưởng tính năng CVAT: nhóm tập trung hoàn thiện đầy đủ và chuẩn xác phần chính Nhánh A, không thực hiện phần điểm cộng tùy chọn.
+
