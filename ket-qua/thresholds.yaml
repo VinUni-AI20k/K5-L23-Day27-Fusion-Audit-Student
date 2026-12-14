@@ -1,13 +1,19 @@
-# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
-calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do:
-moving_px: 6.0          # lý do:
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do:
-yaw_jump_deg: 120       # lý do:
-v_max_car_ms: 50        # lý do:
-no_support_frames: 3    # lý do:
-min_points: 10
-match_gate_px: 120
-car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+# Đề xuất T2 cho sequence 01–04 (10 + 10 + 10 + 11 track), trước khi khóa.
+# Bảng track_health tổng hợp theo track. Các phép đo theo frame bên dưới
+# được tính bằng scripts/fusion_checks_l2.py từ dữ liệu thực hành 01–04.
+calib_deg: 0.5          # Tiêu chí lô cố định.
+calib_min_frames: 3     # lý do: cam03 của seq01 vượt 0.5° trong 12 frame liên tiếp (8–19). Chọn 3 để giữ đoạn này và lọc dao động 1–2 frame. CSV thiếu chuỗi độ lệch theo camera.
+moving_px: 6.0          # lý do: theo từng camera và frame có đủ hai nhóm, chênh trung vị xe chạy trừ xe chậm đạt tối đa 3.85/4.48/13.79/4.03 px ở seq01/02/03/04. CSV chỉ có trung vị theo track.
+moving_speed_ms: 1.0    # lý do: tốc độ trung vị của 25 track thuộc khoảng 0–0.75 m/s và 16 track thuộc khoảng 6.77–13.36 m/s. Ngưỡng nằm giữa hai nhóm.
+size_cv: 0.05           # lý do: 38/41 track có CV bằng 0, hai track đạt 0.0208–0.0210, seq01 track 3 đạt 0.1111. Luật so kích thước từng frame với 3 frame đầu, mức kích hoạt 2 × 0.05 = 10% tách các biến động tối đa 4.4% và 25%.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy hướng tối đa 0° theo CSV, riêng seq03 track 2 đạt 180°. Mẫu thiếu góc trung gian để phân biệt các ngưỡng nằm giữa hai mức.
+v_max_car_ms: 50        # lý do: 765/767 bước dịch tâm hộp có tốc độ ≤14.07 m/s (làm tròn). Hai bước còn lại đạt 84.44 và 84.46 m/s ở seq03. Cần tính từ tọa độ và timestamp trong labels.json vì CSV chỉ ghi trung vị.
+no_support_frames: 3    # lý do: seq04 track 90 có 8 frame liên tiếp (4–11) dưới 10 điểm sau lọc mặt đường. Mức 3 giữ đoạn này nhưng bỏ qua đoạn 1–2 frame. Phải đếm từ lidar/*.pcd và hộp trong labels.json.
+min_points: 10          # Giữ mức đếm của mẫu. Số điểm phụ thuộc khoảng cách và kích thước hộp.
+match_gate_px: 120      # Giữ bán kính ghép detection của mẫu. Cần xem trường hợp ghép nhầm hoặc thiếu detection.
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}  # Giữ khoảng xe con của mẫu. CSV chỉ tóm tắt chiều dài.
 rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+# Nhóm chỉ sử dụng gợi ý AI khi coach cho phép. Phân tích này dùng mã và số liệu.
+# P2 tự kiểm bằng cách đếm lại phân bố trong 4 CSV, tính lại độ lệch từ labels.json,
+# calib_log.json và detections_2d.json, rồi đếm điểm LiDAR theo cùng cách lọc trong no_support().
+# Nhóm đối chiếu các trường hợp nghi vấn trên CVAT trước khi ghi đúng/sai.
