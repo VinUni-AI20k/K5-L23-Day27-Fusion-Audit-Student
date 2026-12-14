@@ -1,0 +1,3 @@
+seq,frame,track_id,cam,reason,finding
+sequence_02,10,4,cam03,Rà mẫu xe đỗ đối chứng khi seq02 có 0 cờ,"Ảnh gửi từ CVAT cho thấy hình chiếu gần khớp; DETAILS xác nhận track_id=4. Residual tâm=1.55 px và 388 điểm hỗ trợ là số đo script, chưa đo pixel độc lập trên ảnh. Không thấy bất thường rõ ở mẫu này; đúng/sai cờ=N/A vì không có cờ."
+sequence_02,10,8,cam03,Rà mẫu xe chạy ưu tiên track8 để tìm dấu hiệu bị bỏ sót,"Ảnh cam03 có hộp lớn bị cắt ở mép dưới và lệch đường biên; DETAILS xác nhận track_id=8. Residual tâm=18.72 px và 365 điểm hỗ trợ là số đo script. Giữ nghi vấn/Hold phạm vi cam03 track8 frame10, chưa xác định calibration hay sync; đúng/sai cờ=N/A vì không có cờ."

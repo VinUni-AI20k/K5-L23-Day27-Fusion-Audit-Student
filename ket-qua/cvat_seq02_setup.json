@@ -1,0 +1,29 @@
+{
+  "seq": "sequence_02",
+  "task_id": 60,
+  "job_ids": [
+    60
+  ],
+  "task_name": "D27-NHOM01-seq02",
+  "task_url": "http://localhost:8080/tasks/60",
+  "cvat_version": "2.84.0",
+  "dimension": "3d",
+  "frames": 20,
+  "frame_from": 0,
+  "frame_to": 19,
+  "camera_images": 60,
+  "cameras": [
+    "cam01",
+    "cam03",
+    "cam05"
+  ],
+  "calibrated_images": 60,
+  "tracks": 10,
+  "cuboid_keyframes": 200,
+  "track_ids_preserved": true,
+  "cuboid_coordinates_match_source": true,
+  "visual_checked": false,
+  "image_views_during_setup": 0,
+  "source": "day27_practice.zip / sequence_02 only",
+  "sequence_05_used": false
+}
