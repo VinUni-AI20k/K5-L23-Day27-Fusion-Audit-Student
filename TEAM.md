@@ -27,6 +27,13 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 - Xe chạy track: **9**. Có cụm điểm LiDAR tương ứng; cuboid và cụm điểm di chuyển qua các frame. Ở frame 0, cuboid thừa khoảng 1–2% theo quan sát; các frame sau khít hơn. Hình chiếu được quan sát là khớp, không thấy lệch.
 - Nhân chứng đang bất đồng (nếu có): ba nguồn nhìn chung tương đối khớp; riêng track 1, cuboid chưa ôm sát cụm điểm và hình chiếu lệch theo chiều cao trên hai camera nhìn thấy. Các tỷ lệ là ước lượng bằng mắt, chưa phải số đo chính xác. Theo người quan sát, không có phần nào bị che khuất hoặc khó quan sát; riêng track 1 chưa thấy trên cam03.
 
+### Ghi nhận bổ sung T1 của P1 · Nguyễn Viết Quang
+
+- Xe đỗ/chậm đại diện: track 1 (0.58 m/s theo bảng sức khỏe).
+- Xe chạy đại diện: track 7 (13.05 m/s theo bảng sức khỏe).
+- So với điểm LiDAR, P1 thấy cuboid của track 1–2 lệch nhẹ về sau, phải, dưới. Track 3 lệch trước, trái, lên. Track 4–5 lệch trước, phải, dưới. Track 6–7 lệch trước, trái, dưới. Track 8–9 khớp. Track 10 lệch sau, trái.
+- Trên cam01 ở frame 0, P1 thấy hộp của track 1 (xe đứng im) lệch rất ít so với thân xe, còn hộp của track 7 (xe chạy) lệch khá nhiều.
+
 ## Cá nhân
 
 Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
